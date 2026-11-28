@@ -7217,10 +7217,13 @@ nd12 = boxed(btex \strut\.{x20[]} etex, z12);
 nd13 = boxed(btex \strut\.{x20b} etex, z13);
 label.top(btex $p$ etex, northof(nd1)); label.lft(btex $q$ etex, westof(nd2));
 label.ulft(btex $q_1$ etex, ulcorner bbox nd3); label.top(btex $q_2$ etex, northof(nd4));
-label.lft(btex $qq$ etex, westof(nd6)); label.top(btex $qq_1$ etex, northof(nd7));
+picture lqq, lqqq; % 점선 화살표가 비켜 가도록 크기를 재야 하는 라벨
+lqq = thelabel.lft(btex $qq$ etex, westof(nd6)); draw lqq;
+label.top(btex $qq_1$ etex, northof(nd7));
 label.top(btex $qq_2$ etex, northof(nd8));
 label.top(btex $r$ etex, northof(nd9)); label.rt(btex $r_1$ etex, eastof(nd10));
-label.lft(btex $qqq$ etex, westof(nd11)); label.top(btex $qqq_1$ etex, northof(nd12));
+lqqq = thelabel.lft(btex $qqq$ etex, westof(nd11)); draw lqqq;
+label.top(btex $qqq_1$ etex, northof(nd12));
 label.top(btex $qqq_2$ etex, northof(nd13));
 % link
 drawarrow eastof(nd2)--westof(nd3);
@@ -7248,10 +7251,18 @@ attrarrow(southof(nd3), northof(nd6));
 attrarrow(southof(nd10), northof(nd11));
 % subscrHead
 drawarrow westof(nd1){left}..{down}(-.5u,-2v)..{right}westof(nd9) dashed withdots scaled .6;
-drawarrow (southof(nd3)+(-10pt,0)){down}..(westof(nd6)-(8pt,0))..(southof(nd6)-(0,7pt))
-  ..{right}westof(nd7) dashed withdots scaled .6;
-drawarrow (southof(nd10)+(-10pt,0)){down}..(westof(nd11)-(8pt,0))..(southof(nd11)-(0,7pt))
-  ..(1.5u,-4.75v)..{up}southof(nd12) dashed withdots scaled .6;
+% 집합 첨자 q1과 첨자 r1의 subscrHead는 같은 꼴로 돈다. 아래 상자 b의 라벨 l을
+% 왼쪽 바깥으로 비켜 b의 밑을 지나, 첨자 상자 c에 아래에서 들어간다. 가장 낮은 점 m을
+% b와 c 사이에 두어야 b 밑에서 한 번 더 처지지 않고 U자 하나로 휜다.
+vardef subscrarrow(expr a, b, l, c) =
+  save s, w, m; pair s, w, m;
+  s = llcorner bbox a + (4pt,0);
+  w = (xpart llcorner bbox l - 5pt, ypart center b);
+  m = (.5[xpart center b, xpart center c], ypart llcorner bbox b - 10pt);
+  drawarrow s{dir 235}..w{down}..m{right}..{up}southof(c) dashed withdots scaled .6
+enddef;
+subscrarrow(nd3, nd6, lqq, nd7);
+subscrarrow(nd10, nd11, lqqq, nd12);
 endfig;
 \endmplibcode$$
 
