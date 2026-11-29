@@ -8,15 +8,16 @@
 #   make compare    글꼴 몇 개를 진짜 METAFONT(mf-nowin)로 만든 것과 비교한다
 #   make trap       커누스의 TRAP 테스트를 돌린다
 #   make test       compare와 trap을 모두 돌린다
-#   make clean      만든 것을 모두 지운다
+#   make clean      만든 것을 지운다(저장소에 두는 PDF는 남긴다)
 #   make deco       테두리에 액자를 두른 문서(mf-deco.pdf)를 만든다
 #   make twill      쪽마다 미니 색인을 붙인 문서(mf-twill.pdf)를 gtwill로 만든다
 #   make twill-deco 미니 색인과 액자를 함께 붙인 문서(mf-twill-deco.pdf)를 만든다
 #   make figures    번역 문서의 그림을 모두 모은 문서(mf-figures.pdf)를 만든다
+#   make pdfs       저장소에 두는 PDF 다섯 가지를 모두 새로 만든다(mf.gw를 고쳤으면 커밋 전에)
 
 BUILD = build
 
-.PHONY: all build pdf check base compare trap test clean deco twill twill-deco figures
+.PHONY: all build pdf check base compare trap test clean deco twill twill-deco figures pdfs
 
 all: build pdf
 
@@ -130,10 +131,18 @@ mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch metalion.pdf decoframe.pdf
 
 twill-deco: mf-twill-deco.pdf
 
+# 결과물 PDF 다섯 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
+# 지키지 않으므로 make가 낡았는지 알 수 없다. 그래서 늘 처음부터 다시 만든다.
+PDFS = mf.pdf mf-deco.pdf mf-twill.pdf mf-twill-deco.pdf mf-figures.pdf
+
+pdfs:
+	rm -f $(PDFS)
+	$(MAKE) $(PDFS)
+
 clean:
-	rm -rf $(BUILD) mf.go mf.tex mf.log mf.pdf mf.toc mf.ref mf.idx mf.scn\
-	  mf-deco.tex mf-deco.log mf-deco.pdf mf-deco.toc mf-deco.ref\
-	  mf-twill.tex mf-twill.log mf-twill.pdf mf-twill.toc mf-twill.ref mf-twill.mref mf-twill.smref\
-	  mf-twill-deco.tex mf-twill-deco.log mf-twill-deco.pdf mf-twill-deco.toc mf-twill-deco.ref\
+	rm -rf $(BUILD) mf.go mf.tex mf.log mf.toc mf.ref mf.idx mf.scn\
+	  mf-deco.tex mf-deco.log mf-deco.toc mf-deco.ref\
+	  mf-twill.tex mf-twill.log mf-twill.toc mf-twill.ref mf-twill.mref mf-twill.smref\
+	  mf-twill-deco.tex mf-twill-deco.log mf-twill-deco.toc mf-twill-deco.ref\
 	  mf-twill-deco.mref mf-twill-deco.smref\
-	  mf-figures.tex mf-figures.log mf-figures.pdf mf-figures.ref
+	  mf-figures.tex mf-figures.log mf-figures.ref
