@@ -28,6 +28,9 @@
 | 파일 | 내용 |
 | --- | --- |
 | `mf.gw` | 번역 본문. 모든 것이 여기서 나온다 |
+| `mf.pdf` | 조판한 번역 문서. 빌드하지 않고 바로 읽을 수 있게 저장소에 둔다 |
+| `mf-deco.pdf`, `mf-twill.pdf`, `mf-twill-deco.pdf` | 모양이 다른 판(아래 읽기 안내) |
+| `mf-figures.pdf` | 그림 모음 |
 | `Makefile` | 빌드, 조판, 테스트 |
 | `mf-deco.ch` | 쪽마다 액자를 두르는 바꿈 파일(`make deco`) |
 | `decoframe.pdf` | `mf-deco.ch`가 쪽마다 까는 액자 그림 |
@@ -50,7 +53,7 @@
 
 ### 문서의 모양
 
-`make pdf`로 만든 `mf.pdf`를 읽으면 된다. 원본처럼 52부(part)로 되어 있고, 각 부는 번호 붙은
+저장소에 있는 `mf.pdf`를 읽으면 된다. 빌드할 필요가 없다. 원본처럼 52부(part)로 되어 있고, 각 부는 번호 붙은
 절(section)로 이루어진다. 절마다 설명(TeX 부분)과 코드(Go 부분)가 함께 있다. 코드 안의
 `⟨…⟩`는 다른 절에 정의된 코드 조각을 그 자리에 끼워 넣는다는 뜻이고, 그 정의가 있는 절 번호가
 함께 찍힌다.
@@ -62,7 +65,8 @@
 만든 절은 빠져 있다. 마지막 부인 찾아보기에서는 식별자와 오류 메시지가 쓰인 모든 절을 찾을 수 있고,
 ``bugs'' 항목에는 이 번역에서 찾은 원본의 문제들이 모여 있다.
 
-같은 `mf.gw`로 모양이 다른 판을 세 가지 더 만들 수 있다. 어느 것을 만들어도 `mf.pdf`는 그대로다.
+같은 `mf.gw`로 모양이 다른 판을 세 가지 더 만들었고, 이것들도 저장소에 있다. 어느 것을 새로 만들어도
+`mf.pdf`는 그대로다.
 
 - `make deco`(`mf-deco.pdf`): 바꿈 파일 `mf-deco.ch`로 쪽마다 액자(`decoframe.pdf`)를 두른다.
 - `make twill`(`mf-twill.pdf`): 커누스가 TWILL로 *TeX: The Program*을 찍은 방식을 따라, 펼친 두 쪽마다
@@ -71,7 +75,7 @@
   `mf.bux`에서 얻는다. `mf.bux`의 절 번호는 `mf.gw`의 절이 늘거나 줄면 함께 고쳐야 한다.
 - `make twill-deco`(`mf-twill-deco.pdf`): 미니 색인과 액자를 함께 붙인다.
 
-그림만 모아 보려면 `make figures`로 `mf-figures.pdf`를 만든다. 번역 문서의 그림 26장을 원문과
+그림만 모아 보려면 `mf-figures.pdf`를 본다(`make figures`). 번역 문서의 그림 26장을 원문과
 번역의 절 번호, 한글과 영어 제목과 함께 모은 것이다. 그림 코드는 `mf.gw`에서 그대로 뽑으므로 번역
 문서와 똑같이 그려진다. 그림이 `figures/figures.tsv`의 목록과 맞지 않으면 멈추므로, 새 그림에는 그 표에
 제목을 적어 주어야 한다.
@@ -155,8 +159,14 @@ make deco       # 쪽마다 액자를 두른 판: mf.gw + mf-deco.ch → mf-deco
 make twill      # 쪽마다 미니 색인을 붙인 판: mf.gw + mf.bux → mf-twill.pdf(gtwill, luatex 세 번)
 make twill-deco # 미니 색인과 액자를 함께 붙인 판: mf-twill-deco.pdf
 make figures    # 그림 모음: mf.gw의 그림을 모두 모은 mf-figures.pdf
-make clean      # 만든 것을 모두 지운다
+make pdfs       # 저장소에 두는 PDF 다섯 가지를 처음부터 모두 새로 만든다
+make clean      # 만든 것을 지운다(저장소에 두는 PDF는 남긴다)
 ```
+
+저장소의 PDF 다섯 가지는 `mf.gw`와 어긋나지 않아야 한다. `mf.gw`나 그것을 조판하는 데 쓰는
+파일(`mf-deco.ch`, `mf.bux`, `figures/` 따위)을 고쳤으면, 커밋하기 전에 `make pdfs`로 모두 새로 만들어
+함께 커밋한다. git은 파일의 시각을 지키지 않아 make가 PDF가 낡았는지 알 수 없으므로, `make pdfs`는
+늘 처음부터 다시 만든다.
 
 ## 실행
 
