@@ -1,7 +1,5 @@
 # METAFONT: the Korean GWEB edition
 
-[한국어](README.ko.md)
-
 This is Donald Knuth's METAFONT source, `mf.web` (version 2.71828182), translated into Korean and Go as a
 literate program. A single file, `mf.gw`, yields both the document (`mf.pdf`) and the executable (`build/mf`).
 
