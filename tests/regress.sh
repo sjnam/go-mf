@@ -1,6 +1,6 @@
 #!/bin/sh
 # 지금의 METAFONT(build/mf)가 기준 판의 METAFONT와 똑같은 결과를 내는지 본다. 기준은 BASE로
-# 정하는 커밋이고, 기본값은 꼬리표 faithful, 곧 원본 mf.web을 충실히 옮긴 판(go-native가 갈라지기
+# 정하는 커밋이고, 기본값은 태그 faithful, 곧 원본 mf.web을 충실히 옮긴 판(go-native가 갈라지기
 # 직전)이다. 빠르게 하려고 무엇을 고치든 출력이 한 바이트도 달라져서는 안 되므로, TeX Live의
 # mf-nowin이 아니라 고치기 전의 이 프로그램과 견준다.
 #
@@ -31,7 +31,7 @@ REF=$W/ref/mf
 FONTS="cmr10 cmbx12 cmti10 cmmi10 cmsy10 cmex10 cmtt10 cmss10 cmcsc10 cmfib8 logo10"
 TRAPFILES="trapin.log trapin.fot trap.log trap.fot trap.typ trap.pl trap.72270gf"
 
-# 1. 기준 판의 mf.gw로 기준 METAFONT와 기준 TRAP 결과를 만든다. 이름을 바꾸기 전의 판(꼬리표
+# 1. 기준 판의 mf.gw로 기준 METAFONT와 기준 TRAP 결과를 만든다. 이름을 바꾸기 전의 판(태그
 #    faithful)에는 mf.w로 있고 그 판의 trap.sh도 그 이름을 찾으므로, 이름을 그대로 둔다.
 rm -rf "$W"; mkdir -p "$W/ref/tests"
 web=mf.gw; git -C "$TOP" cat-file -e "$BASE:$web" 2>/dev/null || web=mf.w

@@ -1,4 +1,4 @@
-// 차등 퍼징: 같은 입력을 기준 METAFONT(꼬리표 faithful, 곧 원본 mf.web을 충실히 옮긴 판의
+// 차등 퍼징: 같은 입력을 기준 METAFONT(태그 faithful, 곧 원본 mf.web을 충실히 옮긴 판의
 // mf.w로 만든 것)와 지금의 METAFONT로 돌려, 남긴 파일(GF, TFM, 기록 파일)과 터미널 출력이
 // 바이트까지 같은지 본다.
 //
