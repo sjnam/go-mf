@@ -2476,7 +2476,7 @@ func checkInterrupt() {
 
 var @!interrupt int32 // \MF가 멈추고 지시를 기다려야 하나?
 var @!okToInterrupt bool // 끼어들기를 받아들여야 하나?
-var @!interruptSignal = make(chan os.Signal, 1) // 끼어들기 신호가 들어오는 통로
+var @!interruptSignal = make(chan os.Signal, 1) // 끼어들기 신호가 들어오는 채널
 
 @ 처음에는 끼어들기가 없고, 끼어들기를 받아들일 수 있다.
 
