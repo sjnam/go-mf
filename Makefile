@@ -14,15 +14,14 @@
 #   make install    mf 명령이 이 METAFONT를 부르게 한다(PREFIX, 기본 ~/.local)
 #   make uninstall  make install로 설치한 것을 지운다
 #   make clean      만든 것을 지운다(저장소에 두는 PDF는 남긴다)
-#   make deco       테두리에 액자를 두른 문서(mf-deco.pdf)를 만든다
 #   make twill      쪽마다 미니 색인을 붙인 문서(mf-twill.pdf)를 gtwill로 만든다
 #   make twill-deco 미니 색인과 액자를 함께 붙인 문서(mf-twill-deco.pdf)를 만든다
 #   make figures    번역 문서의 그림을 모두 모은 문서(mf-figures.pdf)를 만든다
-#   make pdfs       저장소에 두는 PDF 다섯 가지를 모두 새로 만든다(mf.gw를 고쳤으면 커밋 전에)
+#   make pdfs       저장소에 두는 PDF 네 가지를 모두 새로 만든다(mf.gw를 고쳤으면 커밋 전에)
 
 BUILD = build
 
-.PHONY: all build pdf check base compare trap test regress pgo fuzz install uninstall clean deco twill twill-deco figures pdfs
+.PHONY: all build pdf check base compare trap test regress pgo fuzz install uninstall clean twill twill-deco figures pdfs
 
 all: build pdf
 
@@ -36,19 +35,9 @@ $(BUILD)/mf: mf.go go.mod $(wildcard default.pgo)
 
 build: $(BUILD)/mf
 
-# 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
 # gweave는 차례를 맨 끝에 두므로, qpdf로 차례를 맨 앞으로 옮긴다. 차례가 몇 쪽인지는
 # mf.gw의 \topofcontents가 로그에 적어 둔 "TOC begins after page B"로 안다:
-# B+1쪽부터 끝까지가 차례다.
-# $(1)은 조판할 .tex 파일의 이름(곧 \jobname), $(2)는 바꿈 파일이다.
-define weave
-	$(if $(2),mkdir -p $(BUILD) && gweave -o $(BUILD) mf.gw $(2) && mv $(BUILD)/mf.tex $(1).tex,gweave mf.gw)
-	luatex --interaction=nonstopmode $(1).tex >/dev/null
-	luatex --interaction=nonstopmode $(1).tex >/dev/null
-	$(call movetoc,$(1))
-endef
-
-# $(1).pdf의 맨 끝에 있는 차례를 맨 앞으로 옮긴다.
+# B+1쪽부터 끝까지가 차례다. $(1)은 차례를 옮길 PDF의 이름(확장자 없이)이다.
 define movetoc
 	@b=$$(sed -n 's/^TOC begins after page \([0-9][0-9]*\)$$/\1/p' $(1).log); \
 	test -n "$$b" || { echo "$(1).log에 차례의 시작 쪽이 없다" >&2; exit 1; }; \
@@ -57,8 +46,12 @@ define movetoc
 	mv $(1)-toc.pdf $(1).pdf
 endef
 
+# 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
 mf.pdf: mf.gw metalion.pdf
-	$(call weave,mf)
+	gweave mf.gw
+	luatex --interaction=nonstopmode mf.tex >/dev/null
+	luatex --interaction=nonstopmode mf.tex >/dev/null
+	$(call movetoc,mf)
 
 pdf: mf.pdf
 
@@ -132,12 +125,6 @@ uninstall:
 	rm -f $(BINDIR)/mf
 	rm -rf $(MFDIR)
 
-# 액자를 두른 판은 mf-deco.pdf로 따로 만들어 mf.pdf를 건드리지 않는다
-mf-deco.pdf: mf.gw mf-deco.ch metalion.pdf decoframe.pdf
-	$(call weave,mf-deco,mf-deco.ch)
-
-deco: mf-deco.pdf
-
 # 그림 모음은 mf.gw의 그림을 모두 모은 문서다. gweave의 출력에서 그림 코드와 절 번호를
 # 뽑으므로(figures/figures.py) 번역 문서의 그림과 어긋나지 않는다. 제목은 figures/figures.tsv에
 # 적는다. gweave의 출력은 build/figures에 두어 mf.pdf의 mf.tex와 섞이지 않게 한다.
@@ -189,9 +176,9 @@ mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch metalion.pdf decoframe.pdf
 
 twill-deco: mf-twill-deco.pdf
 
-# 결과물 PDF 다섯 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
+# 결과물 PDF 네 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
 # 지키지 않으므로 make가 낡았는지 알 수 없다. 그래서 늘 처음부터 다시 만든다.
-PDFS = mf.pdf mf-deco.pdf mf-twill.pdf mf-twill-deco.pdf mf-figures.pdf
+PDFS = mf.pdf mf-twill.pdf mf-twill-deco.pdf mf-figures.pdf
 
 pdfs:
 	rm -f $(PDFS)
@@ -199,7 +186,6 @@ pdfs:
 
 clean:
 	rm -rf $(BUILD) mf.go mf.tex mf.log mf.toc mf.ref mf.idx mf.scn\
-	  mf-deco.tex mf-deco.log mf-deco.toc mf-deco.ref\
 	  mf-twill.tex mf-twill.log mf-twill.toc mf-twill.ref mf-twill.mref mf-twill.smref\
 	  mf-twill-deco.tex mf-twill-deco.log mf-twill-deco.toc mf-twill-deco.ref\
 	  mf-twill-deco.mref mf-twill-deco.smref\

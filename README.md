@@ -17,7 +17,7 @@ The PDFs are in the repository, so there is no need to build anything.
 | --- | --- |
 | `mf.pdf` | The translation (about 920 pages) |
 | `mf-twill.pdf` | The same, with a mini-index on every two-page spread |
-| `mf-deco.pdf`, `mf-twill-deco.pdf` | The two above, with a frame around each page |
+| `mf-twill-deco.pdf` | The above, with a frame around each page |
 | `mf-figures.pdf` | The figures alone, with English titles |
 
 The commentary is in Korean, but the Go code can be followed alongside Knuth's *METAFONT: The Program*.
