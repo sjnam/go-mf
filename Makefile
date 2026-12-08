@@ -47,7 +47,7 @@ define movetoc
 endef
 
 # 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
-mf.pdf: mf.gw metalion.pdf
+mf.pdf: mf.gw meta.pdf
 	gweave mf.gw
 	luatex --interaction=nonstopmode mf.tex >/dev/null
 	luatex --interaction=nonstopmode mf.tex >/dev/null
@@ -165,13 +165,13 @@ define twill
 	$(call movetoc,$(1))
 endef
 
-mf-twill.pdf: mf.gw mf.bux metalion.pdf
+mf-twill.pdf: mf.gw mf.bux meta.pdf
 	$(call twill,mf-twill)
 
 twill: mf-twill.pdf
 
 # 액자도 두르려면 mf-deco.ch를 그대로 쓴다. 거기서 \twillbackground를 \FrameBG로 둔다.
-mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch metalion.pdf decoframe.pdf
+mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch meta.pdf decoframe.pdf
 	$(call twill,mf-twill-deco,mf-deco.ch)
 
 twill-deco: mf-twill-deco.pdf
