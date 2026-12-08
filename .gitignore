@@ -2,20 +2,14 @@
 mf.go
 build/
 
-# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(mf.pdf, mf-deco.pdf, mf-twill.pdf,
-# mf-twill-deco.pdf, mf-figures.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
+# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(mf.pdf, mf-twill.pdf, mf-twill-deco.pdf,
+# mf-figures.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
 mf.tex
 mf.log
 mf.toc
 mf.ref
 mf.idx
 mf.scn
-
-# make deco: 액자를 두른 판
-mf-deco.tex
-mf-deco.log
-mf-deco.toc
-mf-deco.ref
 
 # make twill, make twill-deco: gtwill이 미니 색인을 붙인 판
 mf-twill.tex
