@@ -53,7 +53,7 @@ Index	찾아보기
 Labels in the outer block	전역 레이블
 Global variables	전역 변수
 Check the ``constant'' values for consistency	``상수'' 값들이 서로 맞는지 검사한다
-Types in the outer block	전역 형
+Types in the outer block	전역 타입
 Set initial values of key variables	핵심 변수들의 초깃값을 정한다
 Report overflow of the input buffer, and abort	입력 버퍼의 넘침을 알리고 그만둔다
 Make the first 256 strings	처음 256개의 문자열을 만든다
