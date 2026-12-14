@@ -2682,7 +2682,7 @@ func printErr(s any) {
 	}
 	printNl("! ")
 	printStr(s)
-@.!\relax@>
+@.!@>
 }
 
 var @!interaction int32 // current level of interaction; |batchMode .. errorStopMode|
@@ -2872,7 +2872,7 @@ for {
 	}
 	clearForErrorPrompt()
 	promptInput("? ")
-@.?\relax@>
+@.?@>
 	if last == first {
 		return
 	}
@@ -13094,7 +13094,7 @@ func printStrange(s any) {
 		wakeUpTerminal()
 	}
 	printNl(">")
-@.>\relax@>
+@.>@>
 	@<Find the starting point, |f|@>
 	@<Determine the octant boundary |q| that precedes |f|@>
 	t = 0
@@ -20021,7 +20021,7 @@ case macro:
 	printStr("->")
 default:
 	printNl("?") // this should never happen
-@.?\relax@>
+@.?@>
 }
 @ The parameter that corresponds to a loop text is either a token list
 (in the case of \KW{forsuffixes}) or a ``capsule'' (in the case of \KW{for}).
@@ -20888,7 +20888,7 @@ if name > 2 {
 		printLn()
 		first = start
 		promptInput("*") // input on-line into |buffer|
-@.*\relax@>
+@.*@>
 		limit = last
 		buffer[limit] = '%'
 		first = limit + 1
@@ -23894,7 +23894,7 @@ func dispErr(p pointer, s any) {
 	if s != "" {
 		printNl("! ")
 		printStr(s)
-@.!\relax@>
+@.!@>
 	}
 }
 @ If |curType| and |curExp| contain relevant information that should
@@ -25570,7 +25570,7 @@ func scanDirection() smallNumber {
 	}
 	if curCmd != rightBrace {
 		missingErr("}")
-@.Missing `\char`\}'@>
+@.Missing `}'@>
 		help3("I've scanned a direction spec for part of a path,",
 			"so a right brace should have come next.",
 			"I shall pretend that one was there.")
@@ -29439,7 +29439,7 @@ avoid recursion between |showMacro| and |printCmdMod|.
 @<Functions@>=
 func dispToken() {
 	printNl("> ")
-@.>\relax@>
+@.>@>
 	if curSym == 0 {
 		@<Show a numeric or string or capsule token@>
 	} else {
@@ -31200,7 +31200,7 @@ here, so it has become a local closure |missingPunct|.
 @<Define an extensible recipe@>=
 missingPunct := func(s string) {
 	missingErr(s)
-@.Missing `\char`\#'@>
+@.Missing `#'@>
 	help1("I'm processing `extensible c: t,m,b,r'.")
 	backError()
 }
@@ -33915,7 +33915,7 @@ This procedure is called only when |debug| is true. Numbers are read from the te
 on the line after the label |breakpoint|.
 @^debugging@>
 @^system dependencies@>
-@.debug \#@>
+@.debug #@>
 
 @<Last-minute procedures@>=
 func debugHelp() { // routine to display various things
@@ -33925,7 +33925,7 @@ func debugHelp() { // routine to display various things
 		wakeUpTerminal()
 		printNl("debug # (-1 to exit):")
 		updateTerminal()
-@.debug \#@>
+@.debug #@>
 		fmt.Fscan(termIn.r, &m)
 		if m < 0 {
 			return
