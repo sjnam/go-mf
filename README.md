@@ -1,4 +1,4 @@
-# METAFONT: the English GWEB edition
+# METAFONT: The Program in GWEB
 
 This is Donald Knuth's METAFONT source, `mf.web` (version 2.71828182), translated into Go as a literate
 program, with English commentary that follows Knuth's own. A single file, `mf.gw`, yields both the document
