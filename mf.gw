@@ -2224,7 +2224,7 @@ func printErr(s any) {
 	}
 	printNl("! ")
 	printStr(s)
-@.!\relax@>
+@.!@>
 }
 
 var @!interaction int32 // 사용자와 주고받는 현재 수준; |batchMode .. errorStopMode|
@@ -2401,7 +2401,7 @@ for {
 	}
 	clearForErrorPrompt()
 	promptInput("? ")
-@.?\relax@>
+@.?@>
 	if last == first {
 		return
 	}
@@ -11931,7 +11931,7 @@ func printStrange(s any) {
 		wakeUpTerminal()
 	}
 	printNl(">")
-@.>\relax@>
+@.>@>
 	@<출발점 |f|를 찾는다@>
 	@<|f| 앞의 팔분면 경계 |q|를 정한다@>
 	t = 0
@@ -18325,7 +18325,7 @@ case macro:
 	printStr("->")
 default:
 	printNl("?") // 이런 일은 결코 일어나지 않아야 한다
-@.?\relax@>
+@.?@>
 }
 
 @ 루프 텍스트의 매개변수는 (\KW{forsuffixes}의 경우) 토큰 목록이거나 (\KW{for}의 경우) ``캡슐''이다. 캡슐은 나중에
@@ -19159,7 +19159,7 @@ if name > 2 {
 		printLn()
 		first = start
 		promptInput("*") // |buffer|에 온라인으로 입력한다
-@.*\relax@>
+@.*@>
 		limit = last
 		buffer[limit] = '%'
 		first = limit + 1
@@ -21987,7 +21987,7 @@ func dispErr(p pointer, s any) {
 	if s != "" {
 		printNl("! ")
 		printStr(s)
-@.!\relax@>
+@.!@>
 	}
 }
 
@@ -23581,7 +23581,7 @@ func scanDirection() smallNumber {
 	}
 	if curCmd != rightBrace {
 		missingErr("}")
-@.Missing `\char`\}'@>
+@.Missing `}'@>
 		help3("I've scanned a direction spec for part of a path,",
 			"so a right brace should have come next.",
 			"I shall pretend that one was there.")
@@ -25071,7 +25071,8 @@ func depFinish(v, q pointer, t smallNumber) {
 @ 이제 여섯 가지 기본 비교 관계로 넘어가자. 두 수치(또는 쌍, 변환)를 비교할 때는 그 차 $p-|curExp|$를 계산해서
 0과 견준다. 이렇게 하면 일차 방정식 장치가 아는 것을 모두 비교에 쓸 수 있다. 이를테면 $x=y+1$이 알려져 있으면
 $x$와 $y$의 값을 모르더라도 `\.{x>y}'는 참이다. 차를 계산하면 독립 변수들이 지워져 상수 1이 남기 때문이다.
-문자열은 사전 순서로, 불 값은 참이 거짓보다 작은 것으로 견준다.
+문자열은 사전 순서로, 불 값은 거짓이 참보다 작은 것으로 견준다. 상수 |falseCode|는 |trueCode|보다 1이 크지만, 여기서는
+뺄셈의 순서를 뒤집기 때문에 그렇게 된다.
 
 @<이항 연산자의 다른 경우들@>=
 case lessThan, lessOrEqual, greaterThan, greaterOrEqual, equalTo, unequalTo:
@@ -27381,7 +27382,7 @@ func doShow() {
 @<함수들@>=
 func dispToken() {
 	printNl("> ")
-@.>\relax@>
+@.>@>
 	if curSym == 0 {
 		@<수치 토큰이나 문자열 토큰이나 캡슐 토큰을 보인다@>
 	} else {
@@ -29050,7 +29051,7 @@ lkStarted = true
 @<늘일 수 있는 문자의 조립법을...@>=
 missingPunct := func(s string) {
 	missingErr(s)
-@.Missing `\char`\#'@>
+@.Missing `#'@>
 	help1("I'm processing `extensible c: t,m,b,r'.")
 	backError()
 }
@@ -31564,7 +31565,7 @@ if loc < limit && buffer[loc] != '\\' {
 충분하다. `\.{debug \#}'라는 재촉 기호를 받고 나면 음수(이것은 |debugHelp|를 빠져나간다)나 0(이것은 중단점을 걸 수 있는
 곳으로 가서 디버거와의 대화로 들어간다)을 치거나, 양수 |m|과 그 뒤에 인자 |n|을 친다. 두 수 |m|과 |n|의 뜻은 아래
 프로그램을 보면 분명할 것이다. (만일 |m=13|이면 인자 |l|이 하나 더 있다.)
-@.debug \#@>
+@.debug #@>
 
 이 프로시저는 |debug|가 참일 때에만 불린다. 터미널에서 수를 읽을 때는 |fmt.Fscan|을 쓴다. \GO/의 디버거(이를테면
 \.{dlv})로 중단점을 걸고 싶으면 레이블 |breakpoint| 다음 줄에 걸면 된다.
@@ -31577,7 +31578,7 @@ func debugHelp() { // 여러 가지를 보이는 루틴
 		wakeUpTerminal()
 		printNl("debug # (-1 to exit):")
 		updateTerminal()
-@.debug \#@>
+@.debug #@>
 		fmt.Fscan(termIn.r, &m)
 		if m < 0 {
 			return
