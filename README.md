@@ -1,13 +1,14 @@
-# METAFONT: the Korean GWEB edition
+# METAFONT: the English GWEB edition
 
-This is Donald Knuth's METAFONT source, `mf.web` (version 2.71828182), translated into Korean and Go as a
-literate program. A single file, `mf.gw`, yields both the document (`mf.pdf`) and the executable (`build/mf`).
+This is Donald Knuth's METAFONT source, `mf.web` (version 2.71828182), translated into Go as a literate
+program, with English commentary that follows Knuth's own. A single file, `mf.gw`, yields both the document
+(`mf.pdf`) and the executable (`build/mf`).
 
 - It keeps the original's sections, names, and structure, and adds 26 figures.
 - It produces the same TFM and GF files as the real METAFONT and passes Knuth's TRAP test.
-- The faithful translation is on the `main` branch. This `go-native` branch is reworked in idiomatic Go for
-  speed, with identical output. Reading ten fonts three times each takes about 0.70 s (faithful version
-  1.26 s, TeX Live 0.79 s).
+- The faithful translation is on the `main` branch. The `go-native` branch is reworked in idiomatic Go for
+  speed, with identical output, and this `english` branch is its English edition. Reading ten fonts three
+  times each takes about 0.70 s (faithful version 1.26 s, TeX Live 0.79 s).
 
 ## Reading
 
@@ -15,14 +16,16 @@ The PDFs are in the repository, so there is no need to build anything.
 
 | File | Contents |
 | --- | --- |
-| `mf.pdf` | The translation (about 920 pages) |
+| `mf.pdf` | The translation (about 850 pages) |
 | `mf-twill.pdf` | The same, with a mini-index on every two-page spread |
 | `mf-twill-deco.pdf` | The above, with a frame around each page |
-| `mf-figures.pdf` | The figures alone, with English titles |
+| `mf-figures.pdf` | The figures alone |
 
-The commentary is in Korean, but the Go code can be followed alongside Knuth's *METAFONT: The Program*.
-Identifiers are the original's in camel case (`get_next` is `getNext`). Section numbers differ because long
-sections were split; `orig/names.tsv` pairs the English section names with the Korean ones.
+The commentary is Knuth's, adapted to the Go code and extended where this version departs from the original, so
+it can be followed alongside *METAFONT: The Program*. Identifiers are the original's in camel case (`get_next`
+is `getNext`). Section numbers differ because long sections were split. The code is the same, token for token,
+as in the Korean edition on the `go-native` branch; `orig/names.tsv` pairs the original section names with the
+Korean ones.
 
 The map in section 8 (Figure 1) shows the overall flow. Problems found in the original are listed under
 "bugs" in the index.
