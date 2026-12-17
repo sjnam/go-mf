@@ -33,7 +33,7 @@ The map in section 8 (Figure 1) shows the overall flow. Problems found in the or
 ## Building
 
 You need [Go](https://go.dev/) 1.27.2 or later, [GWEB](https://github.com/sjnam/gweb) (`gtangle`, `gweave`),
-TeX Live, and [qpdf](https://qpdf.sourceforge.io/). The mini-index editions also need
+and TeX Live. The mini-index editions also need
 [gtwill](https://github.com/sjnam/gtwill).
 
 ```sh
