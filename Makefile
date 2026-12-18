@@ -49,7 +49,7 @@ endef
 
 # 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
 mf.pdf: mf.gw meta.pdf
-	gweave mf.gw
+	gweave -gotypes mf.gw
 	luatex --interaction=nonstopmode mf.tex >/dev/null
 	$(call lastrun,mf)
 
@@ -155,7 +155,7 @@ GTWILL ?= gtwill
 GTWILL_REFSORT ?= gtwill-refsort
 
 define twill
-	mkdir -p $(BUILD) && $(GTWILL) -o $(BUILD) mf.gw $(2) && mv $(BUILD)/mf.tex $(1).tex
+	mkdir -p $(BUILD) && $(GTWILL) -gotypes -o $(BUILD) mf.gw $(2) && mv $(BUILD)/mf.tex $(1).tex
 	rm -f $(1).smref
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
