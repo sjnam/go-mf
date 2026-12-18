@@ -47,8 +47,12 @@ define lastrun
 	@rm -f $(1).toc.old
 endef
 
+# gweave와 gtwill은 웹 옆의 mf.go를 Go 타입 검사기로 살펴 타입은 굵게, 상수는 타자체로 찍는다.
+# mf.go가 없으면 아무 말 없이 그 일을 건너뛰므로, 문서를 짜는 규칙은 모두 mf.go를 먼저
+# 만든다. 새로 뽑았다고 문서까지 다시 짤 까닭은 없으니 순서만 정하는 선행 조건(|)으로 둔다.
+#
 # 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
-mf.pdf: mf.gw meta.pdf
+mf.pdf: mf.gw meta.pdf | mf.go
 	gweave -gotypes mf.gw
 	luatex --interaction=nonstopmode mf.tex >/dev/null
 	$(call lastrun,mf)
@@ -128,7 +132,7 @@ uninstall:
 # 그림 모음은 mf.gw의 그림을 모두 모은 문서다. gweave의 출력에서 그림 코드와 절 번호를
 # 뽑으므로(figures/figures.py) 번역 문서의 그림과 어긋나지 않는다. 제목은 figures/figures.tsv에
 # 적는다. gweave의 출력은 build/figures에 두어 mf.pdf의 mf.tex와 섞이지 않게 한다.
-$(BUILD)/figures/mf.tex: mf.gw
+$(BUILD)/figures/mf.tex: mf.gw | mf.go
 	@mkdir -p $(BUILD)/figures
 	gweave -o $(BUILD)/figures mf.gw
 
@@ -164,13 +168,13 @@ define twill
 	@echo "$(1).pdf: 조판 경고 $$(grep -ac 'Overfull\|Underfull\|Error\|Missing\|Undefined' $(1).log)"
 endef
 
-mf-twill.pdf: mf.gw mf.bux meta.pdf
+mf-twill.pdf: mf.gw mf.bux meta.pdf | mf.go
 	$(call twill,mf-twill)
 
 twill: mf-twill.pdf
 
 # 액자도 두르려면 mf-deco.ch를 그대로 쓴다. 거기서 \twillbackground를 \FrameBG로 둔다.
-mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch meta.pdf decoframe.pdf
+mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch meta.pdf decoframe.pdf | mf.go
 	$(call twill,mf-twill-deco,mf-deco.ch)
 
 twill-deco: mf-twill-deco.pdf
