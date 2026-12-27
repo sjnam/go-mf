@@ -284,7 +284,7 @@ func initialize() { // 이 프로시저는 일이 제대로 시작되게 한다
 처음부터 차례로 읽으면 무엇이 어디서 왔는지 헤매지 않는다.
 @ \seclabel{map}처음 읽는 이를 위해 지도를 하나 그려 두자. \MF가 하는 일은 크게 둘로 나뉜다.
 하나는 \TeX과 거의 같은 방식으로 입력을 읽어 토큰으로 바꾸고, 매크로와 조건문과 루프를
-펼치고, 식과 문장을 구문 분석해서 실행하는 ``언어 처리기''다. 다른 하나는 그렇게 실행한
+전개하고, 식과 문장을 구문 분석해서 실행하는 ``언어 처리기''다. 다른 하나는 그렇게 실행한
 명령들이 요구하는 기하 계산을 맡는 ``그림 처리기''다. 경로를 매끄럽게 잇고, 펜으로 칠하고,
 그 결과를 화소의 격자로 바꾸는 일이 모두 여기에 든다. 아래 그림은 입력 한 줄이 글꼴 파일이
 되기까지 지나는 길과, 그 길에서 만나는 부들을 보인다.
@@ -293,7 +293,7 @@ beginfig(1);
 save inp, gn, ex, ps, st, ch, mv, ed, gf, tfm; picture inp, gn, ex, ps, st, ch, mv, ed, gf, tfm;
 inp := boxed(btex \vbox{\halign{\hfil#\hfil\cr 입력 파일\cr}} etex, (0,0));
 gn := boxed(btex \vbox{\halign{\hfil#\hfil\cr 토큰 얻기\cr \ID{getNext}\cr 31--33부\cr}} etex, (105pt,0));
-ex := boxed(btex \vbox{\halign{\hfil#\hfil\cr 펼치기\cr \ID{expand}\cr 34--37부\cr}} etex, (210pt,0));
+ex := boxed(btex \vbox{\halign{\hfil#\hfil\cr 전개\cr \ID{expand}\cr 34--37부\cr}} etex, (210pt,0));
 ps := boxed(btex \vbox{\halign{\hfil#\hfil\cr 식 분석\cr \ID{scanExpression}\cr 39--42부\cr}} etex, (325pt,0));
 st := boxed(btex \vbox{\halign{\hfil#\hfil\cr 문장 실행\cr \ID{doStatement}\cr 43--44부\cr}} etex, (325pt,-80pt));
 ch := boxed(btex \vbox{\halign{\hfil#\hfil\cr 조절점 고르기\cr \ID{makeChoices}\cr 17--18부\cr}} etex, (210pt,-80pt));
@@ -306,7 +306,7 @@ drawarrow eastof(gn) -- westof(ex);
 drawarrow eastof(ex) -- westof(ps);
 drawarrow (xpart northof(ex), ypart northof(ex)){up} .. {down}(xpart northof(gn), ypart northof(gn))
   dashed evenly;
-label.top(btex \ninepoint 펼친 토큰 목록 etex, 1/2[northof(gn),northof(ex)] + (0,16pt));
+label.top(btex \ninepoint 전개한 토큰 목록 etex, 1/2[northof(gn),northof(ex)] + (0,16pt));
 drawarrow southof(ps) -- northof(st);
 drawarrow westof(st) -- eastof(ch);
 label.top(btex \ninepoint 경로 etex, 1/2[westof(st),eastof(ch)]);
@@ -3178,7 +3178,7 @@ label.lft(btex $\theta=90^\circ$ etex, (0,u));
 endfig;
 \endmplibcode$$
 
-삼각 함수 부분에서 $\sqrt2$를 곱하는 양은 $\sqrt2$보다 작다. (그것을 펼치면 여덟 항의 합이
+삼각 함수 부분에서 $\sqrt2$를 곱하는 양은 $\sqrt2$보다 작다. (그것을 전개하면 여덟 항의 합이
 되는데, 각 항의 절댓값은 $\sin\theta\cos\theta\le{1\over2}$ 같은 관계로 묶을 수 있다.) 그러니
 분자는 양수다. 그리고 긴장 $\tau$는 적어도 $3\over4$이므로 분자는 $16\over3$보다 작다. 분모는
 음이 아니고 많아야~6이다. 따라서 아래의 고정 소수점 계산은 32비트 컴퓨터 낱말의 범위를 벗어나지
@@ -3214,7 +3214,7 @@ func velocity(st, ct, sf, cf fraction, t scaled) fraction {
 
 곱 $ab$와 $cd$를 직접 계산하면 넘칠 수 있으므로, 이 루틴은 $a/d$와 $c/b$를 비교한다. 몫이
 다르면 거기서 판가름이 나고, 같으면 나머지들로 이루어진 더 작은 문제 하나가 남는다. 이것은
-두 분수를 연분수로 펼쳐 가며 비교하는 것과 같아서, 유클리드 호제법처럼 수가 빠르게 줄어든다.
+두 분수를 연분수로 전개해 가며 비교하는 것과 같아서, 유클리드 호제법처럼 수가 빠르게 줄어든다.
 
 @<함수들@>=
 func abVsCd(a, b, c, d int32) int32 {
@@ -5041,7 +5041,7 @@ func searchMem(p pointer) { // |p|를 가리키는 포인터를 찾는다
 
 어쨌든 다음이 그 목록이다. 나중에 들춰 보며 참고하면 된다. 번호는 1부터 차례로 붙으므로
 \GO/의 |iota|로 매기고, 범위의 경계를 가리키는 이름들은 따로 정의한다. 이 첫 묶음은 문장을
-시작하는 명령들과, 문장보다 먼저 처리되는 펼치기 명령들이다. 펼치기 명령은 |definedMacro|까지다.
+시작하는 명령들과, 문장보다 먼저 처리되는 전개 명령들이다. 전개 명령은 |definedMacro|까지다.
 
 @<정의@>=
 const (
@@ -5575,7 +5575,7 @@ const (
 	@!tracingPens // 만든 펜의 세부를 보인다
 	@!tracingCommands // 명령과 연산을 실행하기 전에 보인다
 	@!tracingRestores // 변수나 내부 양을 되돌릴 때 보인다
-	@!tracingMacros // 매크로를 펼치기 전에 보인다
+	@!tracingMacros // 매크로를 전개하기 전에 보인다
 	@!tracingEdges // 화소화한 가장자리를 계산하는 대로 보인다
 	@!tracingOutput // 화소화한 가장자리를 내보낼 때 보인다
 	@!tracingStats // 작업이 끝날 때 메모리 사용을 보인다
@@ -6209,7 +6209,7 @@ func primitive(s string, c halfword, o halfword) {
 @ \MF의 원시 명령 가운데 많은 것은 |equiv|가 필요 없다. 명령 코드 |eqType|만으로 알아볼 수
 있기 때문이다. 이런 원시 명령들은 다음과 같이 해시 표에 싣는다. 얼린 자리에 짝이 있는 명령은
 싣자마자 그 등가물을 얼린 자리에 베껴 둔다. 또 \KW{begingroup}과 \KW{endgroup}의 자리는
-|bgLoc|과 |egLoc|에 기억해 두는데, 뒤에서 \KW{vardef} 매크로를 펼칠 때 쓴다.
+|bgLoc|과 |egLoc|에 기억해 두는데, 뒤에서 \KW{vardef} 매크로를 전개할 때 쓴다.
 
 @<\MF의 원시 명령을...@>=
 primitive("..", pathJoin, 0)
@@ -6686,7 +6686,7 @@ func printCapsule(p pointer) {
 @ 매크로 정의는 토큰 목록의 꼴로 \MF의 메모리에 두되, 맨 앞에 한 낱말짜리 노드 몇 개를 더
 붙인다.
 
-첫 노드에는 그 목록이 언제 필요 없어지는지 알려 주는 참조 횟수가 들어 있다. 매크로가 펼쳐지는
+첫 노드에는 그 목록이 언제 필요 없어지는지 알려 주는 참조 횟수가 들어 있다. 매크로가 전개되는
 도중에 다시 정의될 수도 있으므로, 쓰는 곳이 하나도 남지 않을 때까지 목록을 지우지 않고 두어야
 한다. 참조 횟수가 있다는 것을 드러내려고 이 특별한 노드의 |info| 필드를 |refCount| 필드라고 부르기로
 한다. 참조 횟수는 0부터 세므로, 값이 |null|(곧 0)이면 참조가 하나 남았다는 뜻이다.
@@ -17687,7 +17687,7 @@ $$\vbox{\halign{#\hfil\cr
 이를테면 `\.{+}'를 읽으면 |curCmd=plusOrMinus|, |curMod=plus|이고, `\.{3.5}'를 읽으면 |curCmd=numericToken|,
 |curMod|는 3.5의 |scaled| 값이다. 프로시저 |getNext|의 이런 겉모습 밑에는 문자 파일을 토큰으로 바꾸는 데 필요한
 모든 장치가 깔려 있다. 어느 때든 \MF는 (\KW{input}으로 부른) 여러 파일을 읽다가 만 상태일 수도 있고, 사용자가
-정의한 어떤 매크로나 매크로 매개변수를 펼치다가 만 상태일 수도 있고, 사용자가 대화 중에 끼워 넣은 텍스트를
+정의한 어떤 매크로나 매크로 매개변수를 전개하다가 만 상태일 수도 있고, 사용자가 대화 중에 끼워 넣은 텍스트를
 읽다가 만 상태일 수도 있다. 문자 파일을 읽을 때는 문자들을 토큰으로 바꾸어야 한다. 주석과 빈칸은 없애고,
 수치와 문자열 토큰은 값을 계산해야 한다.
 
@@ -17829,7 +17829,7 @@ var @!lineStack [maxInOpen + 1]int32 // 첨자는 |1 .. maxInOpen|
 \yskip\hang 변수 |tokenType|은 앞의 이야기에서 |index|의 자리를 차지하는데, 지금 훑고 있는 토큰 목록이 어떤
 종류인지 알려 주는 코드 번호다.
 
-\yskip\hang 변수 |name|은, 지금의 토큰 목록이 \KW{vardef}로 정의하지 않은 매크로이면 펼치고 있는 매크로의 |eqtb|
+\yskip\hang 변수 |name|은, 지금의 토큰 목록이 \KW{vardef}로 정의하지 않은 매크로이면 전개하고 있는 매크로의 |eqtb|
 주소를 가리킨다. \KW{vardef}로 정의한 매크로는 |name=null|이다. 그 이름은 처음 두 매개변수를 보면 알아낼 수 있다.
 
 \yskip\hang 변수 |paramStart|는 |limit|의 자리를 차지하는데, 지금 매크로나 루프 텍스트의 매개변수가 |paramStack|의
@@ -17848,7 +17848,7 @@ var @!lineStack [maxInOpen + 1]int32 // 첨자는 |1 .. maxInOpen|
 
 \indent|inserted|: 훑고 있는 토큰 목록이 오류를 수습하려고 끼워 넣은 것일 때;
 
-\indent|macro|: 사용자가 정의한 기호 토큰을 펼친 것을 훑고 있을 때.
+\indent|macro|: 사용자가 정의한 기호 토큰을 전개한 것을 훑고 있을 때.
 
 \yskip\noindent
 토큰 목록은 |tokenType=macro|일 때, 그리고 그때에만 참조 횟수로 시작한다.
@@ -19417,22 +19417,22 @@ for {
 	}
 }
 
-@* 다음 토큰 펼치기.
+@* 다음 토큰 전개하기.
 프로시저 |getNext|가 돌려줄 수 있는 명령 코드 가운데 |<minCommand|인 것은 몇 개뿐이다. 번호가 작은 것부터
 |ifTest|, |fiOrElse|, |input|, |iteration|, |repeatLoop|, |exitTest|, |relax|, |scanTokens|, |expandAfter|,
-|definedMacro|다. 이것들을 ``펼치기 명령''이라고 부른다. 구문 분석기에 넘기기 전에 바로 처리해 버리는 명령들이다.
+|definedMacro|다. 이것들을 ``전개 명령''이라고 부른다. 구문 분석기에 넘기기 전에 바로 처리해 버리는 명령들이다.
 
 \MF는 입력의 다음 토큰을 얻을 때 대개 |getXNext|를 쓴다. 이것은 |getNext|와 같지만, |curCmd>=minCommand|인
-토큰을 찾을 때까지 토큰을 더 읽는다. 다시 말해 |getXNext|는 매크로를 펼치고, 조건문이나 되풀이나 입력 명령이
+토큰을 찾을 때까지 토큰을 더 읽는다. 다시 말해 |getXNext|는 매크로를 전개하고, 조건문이나 되풀이나 입력 명령이
 있으면 처리해서 없앤다.
 
-그러니 |getXNext|는 스스로를 재귀적으로 부를 수 있다. 사실 재귀가 엄청나게 일어난다. 매크로를 펼치다 보면
-얼마든지 복잡한 식을 훑어야 할 수 있고, 그러다 보면 다시 매크로 펼치기와 조건문 따위를 만나기 때문이다. 원본은
+그러니 |getXNext|는 스스로를 재귀적으로 부를 수 있다. 사실 재귀가 엄청나게 일어난다. 매크로를 전개하다 보면
+얼마든지 복잡한 식을 훑어야 할 수 있고, 그러다 보면 다시 매크로 전개와 조건문 따위를 만나기 때문이다. 원본은
 그래서 이 지점에서 |forward| 프로시저를 한 무더기 선언해야 했지만, \GO/에서는 그럴 필요가 없다.
 @^recursion@>
 
-@ 프로시저 |getXNext|가 색다른 펼치기 명령을 처리해야 할 때는 |expand|라는 보조 서브루틴을 쓴다. 명령마다 하는
-일이 다르다. |tracingCommands|가 1보다 크면 펼치는 명령을 보여 준다(매크로 호출은 따로 보이므로 빼고).
+@ 프로시저 |getXNext|가 색다른 전개 명령을 처리해야 할 때는 |expand|라는 보조 서브루틴을 쓴다. 명령마다 하는
+일이 다르다. |tracingCommands|가 1보다 크면 전개하는 명령을 보여 준다(매크로 호출은 따로 보이므로 빼고).
 
 @<함수들@>=
 func expand() {
@@ -19460,7 +19460,7 @@ func expand() {
 	case relax:
 		// 아무것도 하지 않는다
 	case expandAfter:
-		@<다음 토큰의 다음 토큰을 펼치라@>
+		@<다음 토큰의 다음 토큰을 전개하라@>
 	case scanTokens:
 		@<문자열을 입력 버퍼에 넣으라@>
 	case definedMacro:
@@ -19576,7 +19576,7 @@ if curExp == trueCode {
 	stopIteration() // 이 프로시저는 아래의 37부에 있다
 }
 
-@ \KW{expandafter}는 그다음 토큰을 잠시 제쳐 두고 그 뒤의 토큰을 먼저 펼친다. 그런 다음 제쳐 둔 토큰을 다시
+@ \KW{expandafter}는 그다음 토큰을 잠시 제쳐 두고 그 뒤의 토큰을 먼저 전개한다. 그런 다음 제쳐 둔 토큰을 다시
 앞에 놓는다.
 
 @<다음 토큰의 다음 토큰을...@>=
@@ -19638,7 +19638,7 @@ if curType != stringType {
 
 @ 마침내 |getXNext|다.
 
-나중에 볼 식 훑기 루틴들은 전역 양 |curType|과 |curExp|로 소통한다. 그러니 매크로를 펼치는 동안에는 이 양들을
+나중에 볼 식 훑기 루틴들은 전역 양 |curType|과 |curExp|로 소통한다. 그러니 매크로를 전개하는 동안에는 이 양들을
 아주 조심스럽게 저장했다가 되돌려야 한다. 매크로 안에서 또 식을 계산하면 이 값들이 덮이기 때문이다.
 @^inner loop@>
 
@@ -19696,14 +19696,14 @@ func macroCall(defRef, argList, macroName pointer) { // 사용자가 정의한 �
 	if argList == null {
 		n = 0
 	} else @<이미 주어진 인자의 수 |n|을 정하고, |tail|을 |argList|의 꼬리로 놓으라@>
-	if internal[tracingMacros] > 0 @<펼치고 있는 매크로의 텍스트와 이미 있는 인자들을 보이라@>
+	if internal[tracingMacros] > 0 @<전개하고 있는 매크로의 텍스트와 이미 있는 인자들을 보이라@>
 	@<남은 인자가 있으면 훑으라; |r|을 바꿈 텍스트의 첫 토큰으로 놓으라@>
 	@<인자와 바꿈 텍스트를 훑개에 먹이라@>
 }
 
-@ |tracingMacros|가 양수이면, 펼치는 매크로의 이름과 정의, 그리고 이미 받은 인자들을 보인다.
+@ |tracingMacros|가 양수이면, 전개하는 매크로의 이름과 정의, 그리고 이미 받은 인자들을 보인다.
 
-@<펼치고 있는 매크로의...@>=
+@<전개하고 있는 매크로의...@>=
 {
 	beginDiagnostic()
 	printLn()
@@ -20166,7 +20166,7 @@ case ifTest, fiOrElse:
 	}
 
 @ 다음은 \KW{if}$\ldots$\KW{fi} 둥지의 지금 수준에서 \KW{elseif}나 \KW{else}나 \KW{fi}에 이를 때까지 텍스트를
-건너뛰는 프로시저다. 일을 마치면 |curMod|가 찾은 토큰의 코드를 담고 있다. 건너뛰는 동안에는 매크로를 펼치지
+건너뛰는 프로시저다. 일을 마치면 |curMod|가 찾은 토큰의 코드를 담고 있다. 건너뛰는 동안에는 매크로를 전개하지
 않고 |getNext|로 토큰만 읽는다. 안에 든 조건문은 \KW{if}와 \KW{fi}의 짝을 세어서 통째로 건너뛴다.
 
 \MF의 가장 작은 두 명령 코드는 |ifTest|와 |fiOrElse|다. 그래서 건너뛰는 과정이 조금 더 간단해진다.
@@ -20206,7 +20206,7 @@ if curCmd == stringToken {
 
 @ 새 \KW{if}를 처리하기 시작할 때 |ifLimit=ifCode|로 둔다. 그러면 지금 \KW{if}의 조건을 계산하기 전에
 \KW{elseif}나 \KW{else}나 \KW{fi}가 나오면 쌍점을 끼워 넣는다. 그러지 않으면 `\.{if fi}' 같은 구성이 \MF를
-헷갈리게 할 것이다. 조건을 계산하는 도중에 매크로가 펼쳐지면서 \KW{fi}가 나올 수도 있기 때문이다.
+헷갈리게 할 것이다. 조건을 계산하는 도중에 매크로가 전개되면서 \KW{fi}가 나올 수도 있기 때문이다.
 
 @<조건 스택에 밀어 넣으라@>=
 p = getNode(ifNodeSize)
@@ -21425,7 +21425,7 @@ curExp = 0
 캡슐이다. 게다가 형이 |dependent|나 |protoDependent|이면 캡슐의 |value| 필드는 |depList|와 |prevDep| 필드로
 쓰인다. 캡슐의 종속 목록도 언제나 전체 종속 목록 구조의 일부이기 때문이다.
 
-루틴 |getXNext|는 펼친 토큰을 얻을 때 |curType|과 |curExp|의 값을 바꾸지 않도록 조심한다. 그러나 |getXNext|는
+루틴 |getXNext|는 전개한 토큰을 얻을 때 |curType|과 |curExp|의 값을 바꾸지 않도록 조심한다. 그러나 |getXNext|는
 매크로를 부를 수 있고, 매크로는 식을 구문 분석할 수 있고, 식은 그룹 안의 명령을 얼마든지 실행할 수 있다.
 그러므로 |getXNext|를 부르는 동안 |curType|이 이를테면 |unknownBoolean|에서 |booleanType|으로, 또는
 |dependent|에서 |known|이나 |independent|로 바뀔 수 있다. 그 사이에 방정식이 풀리기 때문이다. 아래 프로그램들은
@@ -22001,7 +22001,7 @@ varFlag = 0
 앞에서 설명했듯이 |curType|과 |curExp|의 값은 죽어 있거나 잠들어 있어야 한다. 그리고 |curCmd|가 |minPrimaryCommand|와
 |maxPrimaryCommand| 사이(양 끝 포함)에 있지 않으면 구문 오류를 알린다.
 
-이 함수는 레이블을 둘 쓴다. 레이블 |restart|는 일차식을 처음부터 다시 훑는 곳이고(이를테면 매크로를 펼친 다음),
+이 함수는 레이블을 둘 쓴다. 레이블 |restart|는 일차식을 처음부터 다시 훑는 곳이고(이를테면 매크로를 전개한 다음),
 |done|은 다음 토큰을 이미 읽은 갈래들이 마지막 |getXNext|를 건너뛰어 모이는 곳이다. 원본 \.{WEB}에는 레이블이 둘
 더 있었다. 변수를 훑는 반복문을 빠져나가는 |done1|과, 근사 형을 찾는 반복문을 빠져나가는 |done2|인데, 둘 다
 \GO/의 |break|로 바뀌었다.
@@ -27100,7 +27100,7 @@ case repeatLoop:
 case internalQuantity:
 	slowPrint(intName[m])
 
-@ \KW{showtoken}은 쉼표로 가른 토큰들을 펼치지 않고 그 뜻을 보인다.
+@ \KW{showtoken}은 쉼표로 가른 토큰들을 전개하지 않고 그 뜻을 보인다.
 
 @<함수들@>=
 func doShowToken() {
