@@ -32,7 +32,7 @@ Input stacks and states	입력 스택과 상태
 Maintaining the input stacks	입력 스택 관리하기
 Getting the next token	다음 토큰 얻기
 Scanning macro definitions	매크로 정의 훑기
-Expanding the next token	다음 토큰 펼치기
+Expanding the next token	다음 토큰 전개하기
 Conditional processing	조건문 처리
 Iterations	되풀이
 File names	파일 이름
@@ -340,10 +340,10 @@ Initiate or terminate input from a file	파일의 입력을 시작하거나 끝�
 Repeat a loop	루프를 되풀이하라
 Exit a loop if the proper time has come	적절한 때가 오면 루프를 빠져나가라
 Exit prematurely from an iteration	되풀이에서 일찍 빠져나가라
-Expand the token after the next token	다음 토큰의 다음 토큰을 펼치라
+Expand the token after the next token	다음 토큰의 다음 토큰을 전개하라
 Put a string into the input buffer	문자열을 입력 버퍼에 넣으라
 Pretend we're reading a new one-line file	한 줄짜리 새 파일을 읽는 척하라
-Show the text of the macro being expanded, and the existing arguments	펼치고 있는 매크로의 텍스트와 이미 있는 인자들을 보이라
+Show the text of the macro being expanded, and the existing arguments	전개하고 있는 매크로의 텍스트와 이미 있는 인자들을 보이라
 Determine the number |n| of arguments already supplied, and set |tail| to the tail of |arg_list|	이미 주어진 인자의 수 |n|을 정하고, |tail|을 |argList|의 꼬리로 놓으라
 Scan the remaining arguments, if any; set |r| to the first token of the replacement text	남은 인자가 있으면 훑으라; |r|을 바꿈 텍스트의 첫 토큰으로 놓으라
 Scan the delimited argument represented by |info(r)|	|info(r)|이 나타내는 구분된 인자를 훑으라
