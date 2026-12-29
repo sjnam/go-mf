@@ -20,18 +20,16 @@
 #   make install      mf 명령이 go-native 판의 METAFONT를 부르게 한다(PREFIX, 기본 ~/.local)
 #   make uninstall    make install로 설치한 것을 지운다
 #   make clean        만든 것을 지운다(저장소에 두는 PDF는 남긴다)
-#   make deco         테두리에 액자를 두른 문서(mf-deco.pdf)를 만든다
 #   make twill        쪽마다 미니 색인을 붙인 문서(mf-twill.pdf)를 gtwill로 만든다
-#   make twill-deco   미니 색인과 액자를 함께 붙인 문서(mf-twill-deco.pdf)를 만든다
 #   make native-twill go-native 판에 미니 색인을 붙인 문서(mf-native-twill.pdf)를 만든다
 #   make figures      번역 문서의 그림을 모두 모은 문서(mf-figures.pdf)를 만든다
-#   make pdfs         저장소에 두는 PDF 여섯 가지를 모두 새로 만든다(mf.gw나 go-native.ch를 고쳤으면 커밋 전에)
+#   make pdfs         저장소에 두는 PDF 네 가지를 모두 새로 만든다(mf.gw나 go-native.ch를 고쳤으면 커밋 전에)
 
 BUILD = build
 NATIVE = $(BUILD)/native
 
 .PHONY: all build native pdf native-pdf check base compare trap vet test regress pgo fuzz install uninstall\
-  clean deco twill twill-deco native-twill figures pdfs
+  clean twill native-twill figures pdfs
 
 all: build native pdf native-pdf
 
@@ -158,12 +156,6 @@ uninstall:
 	rm -f $(BINDIR)/mf
 	rm -rf $(MFDIR)
 
-# 액자를 두른 판은 mf-deco.pdf로 따로 만들어 mf.pdf를 건드리지 않는다
-mf-deco.pdf: mf.gw mf-deco.ch metalion.pdf decoframe.pdf | mf.go
-	$(call weave,mf-deco,mf.gw mf-deco.ch)
-
-deco: mf-deco.pdf
-
 # 그림 모음은 mf.gw의 그림을 모두 모은 문서다. gweave의 출력에서 그림 코드와 절 번호를
 # 뽑으므로(figures/figures.py) 번역 문서의 그림과 어긋나지 않는다. 제목은 figures/figures.tsv에
 # 적는다. gweave의 출력은 build/figures에 두어 mf.pdf의 mf.tex와 섞이지 않게 한다.
@@ -209,12 +201,6 @@ mf-twill.pdf: mf.gw mf.bux metalion.pdf | mf.go
 
 twill: mf-twill.pdf
 
-# 액자도 두르려면 mf-deco.ch를 그대로 쓴다. 거기서 \twillbackground를 \FrameBG로 둔다.
-mf-twill-deco.pdf: mf.gw mf.bux mf-deco.ch metalion.pdf decoframe.pdf | mf.go
-	$(call twill,mf-twill-deco,mf.gw mf-deco.ch)
-
-twill-deco: mf-twill-deco.pdf
-
 # go-native 판은 절 번호가 다르므로 미니 색인의 보탬 파일도 따로 go-native.bux로 둔다.
 # gtwill은 그것을 웹 옆의 mf.bux로 찾는다(맨 위의 mf.bux보다 먼저).
 $(NATIVE)/mf.bux: go-native.bux
@@ -226,9 +212,9 @@ mf-native-twill.pdf: mf.gw go-native.ch $(NATIVE)/mf.bux metalion.pdf | $(NATIVE
 
 native-twill: mf-native-twill.pdf
 
-# 결과물 PDF 여섯 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
+# 결과물 PDF 네 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
 # 지키지 않으므로 make가 낡았는지 알 수 없다. 그래서 늘 처음부터 다시 만든다.
-PDFS = mf.pdf mf-deco.pdf mf-twill.pdf mf-twill-deco.pdf mf-figures.pdf mf-native.pdf
+PDFS = mf.pdf mf-twill.pdf mf-figures.pdf mf-native.pdf
 
 pdfs:
 	rm -f $(PDFS)
@@ -236,11 +222,8 @@ pdfs:
 
 clean:
 	rm -rf $(BUILD) mf.go mf.tex mf.log mf.toc mf.ref mf.idx mf.scn\
-	  mf-deco.tex mf-deco.log mf-deco.toc mf-deco.ref\
 	  mf-native.tex mf-native.log mf-native.toc mf-native.ref\
 	  mf-twill.tex mf-twill.log mf-twill.toc mf-twill.ref mf-twill.mref mf-twill.smref\
-	  mf-twill-deco.tex mf-twill-deco.log mf-twill-deco.toc mf-twill-deco.ref\
-	  mf-twill-deco.mref mf-twill-deco.smref\
 	  mf-native-twill.tex mf-native-twill.log mf-native-twill.toc mf-native-twill.ref\
 	  mf-native-twill.mref mf-native-twill.smref\
 	  mf-figures.tex mf-figures.log mf-figures.ref

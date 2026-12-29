@@ -19,7 +19,6 @@ The PDFs are in the repository, so there is no need to build anything.
 | --- | --- |
 | `mf.pdf` | The translation (about 900 pages) |
 | `mf-twill.pdf` | The same, with a mini-index on every two-page spread |
-| `mf-deco.pdf`, `mf-twill-deco.pdf` | The two above, with a frame around each page |
 | `mf-figures.pdf` | The figures alone, with English titles |
 | `mf-native.pdf` | The go-native edition (about 920 pages); what it changes, and why, is told right after section 1 |
 
@@ -43,15 +42,15 @@ make native     # build/native/mf only
 make pdf        # mf.pdf only
 make native-pdf # mf-native.pdf only
 make check      # check the typesetting of both documents
-make pdfs       # remake all six PDFs in the repository
+make pdfs       # remake all four PDFs in the repository
 ```
 
 The faithful edition is built in the top directory as `build/mf`. The go-native edition is tangled and built
 in `build/native/` as `build/native/mf`, so that the two `mf.go` files do not mix.
 
 A fix that belongs to both editions goes into `mf.gw`; a change for speed goes into `go-native.ch`. If you
-change a file used in typesetting (`mf.gw`, `go-native.ch`, `mf-deco.ch`, `mf.bux`, `go-native.bux`, and so
-on), run `make pdfs` and commit the PDFs with it. The other targets are listed at the top of the `Makefile`.
+change a file used in typesetting (`mf.gw`, `go-native.ch`, `mf.bux`, `go-native.bux`, and so on), run
+`make pdfs` and commit the PDFs with it. The other targets are listed at the top of the `Makefile`.
 
 ## Running
 

@@ -3,8 +3,8 @@
 mf.go
 build/
 
-# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(mf.pdf, mf-deco.pdf, mf-twill.pdf,
-# mf-twill-deco.pdf, mf-figures.pdf, mf-native.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
+# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(mf.pdf, mf-twill.pdf, mf-figures.pdf,
+# mf-native.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
 # mf-native-twill.pdf는 두지 않는다.
 mf.tex
 mf.log
@@ -13,31 +13,19 @@ mf.ref
 mf.idx
 mf.scn
 
-# make deco: 액자를 두른 판
-mf-deco.tex
-mf-deco.log
-mf-deco.toc
-mf-deco.ref
-
 # make native-pdf: go-native 판
 mf-native.tex
 mf-native.log
 mf-native.toc
 mf-native.ref
 
-# make twill, make twill-deco, make native-twill: gtwill이 미니 색인을 붙인 판
+# make twill, make native-twill: gtwill이 미니 색인을 붙인 판
 mf-twill.tex
 mf-twill.log
 mf-twill.toc
 mf-twill.ref
 mf-twill.mref
 mf-twill.smref
-mf-twill-deco.tex
-mf-twill-deco.log
-mf-twill-deco.toc
-mf-twill-deco.ref
-mf-twill-deco.mref
-mf-twill-deco.smref
 mf-native-twill.tex
 mf-native-twill.log
 mf-native-twill.toc
