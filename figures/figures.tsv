@@ -9,13 +9,13 @@
 5	159	배열 \ID{mem}의 두 영역	The two regions of \ID{mem}
 6	166	가변 크기 영역과 \ID{rover}	The variable-size region and \ID{rover}
 7	229	변수의 자료 구조	The data structure of variables
-8	255	베지에 곡선의 매듭과 조절점	Knots and control points of a B\'ezier curve
+8	255	베지에 곡선의 매듭과 제어점	Knots and control points of a B\'ezier curve
 9	274	매듭에서의 세 각	The three angles at a knot
 10	275	긴장에 따른 곡선	Curves with different tensions
 11	277	휨에 따른 곡선	Curves with different curls
 12	303	드 카스텔조 이분	De Casteljau bisection
-13	304	곡선을 화소로 바꾸는 룩 움직임	Rook moves that digitize a curve
-14	323	가장자리 구조	An edge structure
+13	304	곡선을 픽셀로 바꾸는 룩 움직임	Rook moves that digitize a curve
+14	323	에지 구조	An edge structure
 15	386	경로를 팔분면으로 나누기	A path divided into octants
 16	460	윤곽 칠하기	Filling a contour
 17	470	다각형 펜의 변과 팔분면	The octants of the edges of a polygonal pen
@@ -27,4 +27,4 @@
 23	978	부분 경로 \KW{subpath}	Cutting out a \KW{subpath}
 24	1065	경로를 겹치는 \KW{doublepath}	Doubling a path for \KW{doublepath}
 25	1121	치수를 줄이는 \ID{skimp}	Reducing dimensions with \ID{skimp}
-26	1167	문자의 \.{GF} 부호화	The \.{GF} encoding of a character
+26	1167	문자의 \.{GF} 인코딩	The \.{GF} encoding of a character
