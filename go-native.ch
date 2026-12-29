@@ -40,10 +40,12 @@ Makefile은 충실한 판의 mf.go와 섞이지 않도록 build/native/에서 �
 한 바이트도 달라지지 않는다.
 @z
 
-@x [1.1] l.150
-\saveimageresource height 1.5in {metalion.pdf}\useimageresource\lastsavedimageresourceindex
+@x [1.1] l.147
+@:METAFONTbook}{\sl The {\logos METAFONT\/}book@>
+
 @y
-\saveimageresource height 1.5in {metalion.pdf}\useimageresource\lastsavedimageresourceindex
+@:METAFONTbook}{\sl The {\logos METAFONT\/}book@>
+
 @ \seclabel{go-native}이 판은 실험이다. 원본 \.{mf.web}은 이식성을 무엇보다 앞세워,
 어느 언어로든 쉽게 옮길 수 있도록 웬만한 고급 언어에 다 있는 기능만 썼다. 이 번역도 처음에는 그
 뜻을 따랐고, 그렇게 옮긴 판이 \.{mf.gw}다. 나는 그
@@ -110,7 +112,7 @@ plain 기반 파일은 299킬로바이트에서 66킬로바이트가 되었다.
 
 @z
 
-@x [1.3] l.204
+@x [1.3] l.202
 아래의 \MF\ 프로그램은 \GO/의 좋은 기능을 다 쓰지는 않는다. 대부분의 고급 언어에 있는
 기능만으로 쓰려고 애썼으므로, 코드 대부분을 다른 언어로 기계적으로 옮길 수 있다.
 이를테면 메서드와 맵은 쓰지 않았고, 슬라이스와 인터페이스(|any|)는 운영체제와 주고받는
@@ -133,14 +135,14 @@ plain 기반 파일은 299킬로바이트에서 66킬로바이트가 되었다.
 여기서 나온다.
 @z
 
-@x [1.4] l.251
+@x [1.4] l.249
 	"bufio"
 @y
 	"bufio"
 	"bytes"
 @z
 
-@x [1.4] l.259
+@x [1.4] l.257
 	"strings"
 @y
 	"runtime"
@@ -150,20 +152,20 @@ plain 기반 파일은 299킬로바이트에서 66킬로바이트가 되었다.
 	"unsafe"
 @z
 
-@x [3.29] l.744
+@x [3.29] l.742
 만들어 낸다. 워드 파일의 형 |wordFile|은 \secref{memory-word}에서 정의한다.
 @y
 만들어 낸다. 텍스트 파일을 출력용으로 열면 64킬로바이트짜리 쓰기 버퍼를 둔다. 기록 파일처럼
 많이 쓰는 파일은 버퍼가 클수록 시스템 호출이 준다. 워드 파일의 형 |wordFile|은 \secref{memory-word}에서 정의한다.
 @z
 
-@x [3.29] l.761
+@x [3.29] l.759
 	*f = alphaFile{f: file, w: bufio.NewWriter(file)}
 @y
 	*f = alphaFile{f: file, w: bufio.NewWriterSize(file, 1<<16)}
 @z
 
-@x [3.32] l.810
+@x [3.32] l.808
 이름을 돌려주므로, 그런 파일이 현재 디렉터리에 있으면 그것이 열린다.
 
 다만 \.{kpsewhich}는 부를 때마다 배포판의 파일 목록을 처음부터 읽으므로 한 번에
@@ -199,7 +201,7 @@ plain 기반 파일은 299킬로바이트에서 66킬로바이트가 되었다.
 \.{kpsewhich}와 똑같은 파일을 고르게 된다.
 @z
 
-@x [3.32] l.838
+@x [3.32] l.836
 				@<입력 디렉터리들을 훑어 표 |mfFiles|를 아직 안 만들었으면 만들라@>
 				if p, ok := mfFiles[nm]; ok {
 					return p
@@ -208,7 +210,7 @@ plain 기반 파일은 299킬로바이트에서 66킬로바이트가 되었다.
 				@<색인에서 |nm|을 찾아 하나로 정해지면 그 경로를 돌려주라@>
 @z
 
-@x [3.33] l.854
+@x [3.33] l.852
 @ 입력 디렉터리의 목록은 \.{kpsewhich -show-path=mf}가 쌍점으로 나누어 알려 준다. 끝이
 `\.{//}'인 디렉터리는 그 아래를 모두 뒤지라는 뜻이다. 앞에 붙은 `\.{!!}'는 디스크를 뒤지지
 말고 파일 목록 데이터베이스만 믿으라는 뜻인데, 여기서는 어차피 디스크를 직접 훑으므로 그냥
@@ -325,7 +327,7 @@ for _, s := range filepath.SplitList(strings.TrimSpace(string(out))) {
 		}
 @z
 
-@x [3.34] l.888
+@x [3.34] l.886
 @ @<전역 변수@>=
 var @!mfFiles map[string]string // 입력 파일 이름에서 경로로 가는 표
 @y
@@ -451,13 +453,13 @@ for _, e := range texmfPath {
 }
 @z
 
-@x [3.39] l.985
+@x [3.39] l.983
 @ 함수 |inputLn|은 주어진 파일의 다음 줄을 버퍼 배열의 빈자리에 가져다 놓고 |true|를
 @y
 @ \seclabel{input-ln}함수 |inputLn|은 주어진 파일의 다음 줄을 버퍼 배열의 빈자리에 가져다 놓고 |true|를
 @z
 
-@x [3.39] l.1017
+@x [3.39] l.1015
 	c, err := f.r.ReadByte()
 	if err != nil {
 @y
@@ -465,7 +467,7 @@ for _, e := range texmfPath {
 	if len(line) == 0 {
 @z
 
-@x [3.39] l.1022
+@x [3.39] l.1020
 	for err == nil && c != '\n' @<문자 |c|를 |buffer|에 넣고 다음 문자를 읽으라@>
 @y
 	for {
@@ -477,7 +479,7 @@ for _, e := range texmfPath {
 	}
 @z
 
-@x [3.40] l.1029
+@x [3.40] l.1027
 그것을 써서 부담을 줄이는 것이 현명하다. 여기서는 해야 할 일을 알기 쉽게 보이려고 한 번에
 한 바이트씩 읽지만, 시스템에 따라서는 대개 더 세밀하게 다듬을 수 있다. 다만 \GO/의
 |bufio.Reader|가 이미 읽기를 모아서 하므로, |ReadByte|를 한 번 부르는 데 드는 비용은 그리
@@ -490,18 +492,18 @@ for _, e := range texmfPath {
 읽기 전에 버퍼가 넘치면 넘친 곳보다 멀리까지 읽어 버리지만, 그때는 \MF가 곧바로 멈추므로 상관없다.
 @z
 
-@x [3.40] l.1038
+@x [3.40] l.1036
 @<문자 |c|를 |buffer|에...@>=
 @y
 @<문자 |c|를 |buffer|에 넣으라@>=
 @z
 
-@x [3.40] l.1045
+@x [3.40] l.1043
 	c, err = f.r.ReadByte()
 @y
 @z
 
-@x [5.71] l.1645
+@x [5.71] l.1643
 func wtermCr()          { writeLn(&termOut) }
 func wlog(xs ...any)    { write(&logFile, xs...) }
 func wlogLn(xs ...any)  { writeLn(&logFile, xs...) }
@@ -513,7 +515,7 @@ func wlogLn(xs ...any)  { writeLn(&logFile, xs...) }
 func wlogCr()           { logFile.w.WriteByte('\n') }
 @z
 
-@x [5.73] l.1679
+@x [5.73] l.1677
 수는 없기 때문이다.
 
 @y
@@ -525,19 +527,19 @@ func wlogCr()           { logFile.w.WriteByte('\n') }
 
 @z
 
-@x [5.73] l.1687
+@x [5.73] l.1685
 		wlog(xchr[s])
 @y
 		logFile.w.WriteByte(xchr[s])
 @z
 
-@x [5.73] l.1693
+@x [5.73] l.1691
 		wterm(xchr[s])
 @y
 		termOut.w.WriteByte(xchr[s])
 @z
 
-@x [5.74] l.1716
+@x [5.74] l.1714
 wterm(xchr[s])
 wlog(xchr[s])
 @y
@@ -545,7 +547,7 @@ termOut.w.WriteByte(xchr[s])
 logFile.w.WriteByte(xchr[s])
 @z
 
-@x [7.129] l.2812
+@x [7.129] l.2810
 \GO/에는 64비트 정수 |int64|가 있으므로 마법사가 아니라도 그렇게 바꿀 수 있다. 그래도 여기서는
 커누스의 반복을 그대로 둔다. 이것이 \MF\ 산술의 정의이고, 반복의 불변 관계를 따라가 보는 것도
 이 프로그램을 읽는 즐거움 가운데 하나이기 때문이다.
@@ -558,7 +560,7 @@ logFile.w.WriteByte(xchr[s])
 떼어 낼 수 없는 단 하나의 값 $-2^{31}$을 만나면 반복이 그대로 일한다.
 @z
 
-@x [7.132] l.2892
+@x [7.132] l.2890
 @<$f=\lfloor 2^{28}(1+p/q)+{1\over2}\rfloor$를...@>=
 f = 1
 for {
@@ -623,7 +625,7 @@ if p >= 0 && q > 0 {
 } else @<커누스의 반복으로 $f=\lfloor 2^{28}(1+p/q)+{1\over2}\rfloor$를 계산하라@>
 @z
 
-@x [7.135] l.2983
+@x [7.135] l.2981
 @<$p=\lfloor qf/2^{28}+{1\over2}\rfloor-q$를...@>=
 p = fractionHalf // 이것은 $2^{27}$이다; 이제 $k=28$로 불변 관계가 성립한다
 if q < fractionFour {
@@ -677,7 +679,7 @@ if q < fractionFour {
 			}
 @z
 
-@x [7.135] l.3009
+@x [7.135] l.3007
 }
 @y
 }
@@ -700,7 +702,7 @@ if q >= 0 && f >= 0 {
 } else @<커누스의 반복으로 $p=\lfloor qf/2^{28}+{1\over2}\rfloor-q$를 계산하라@>
 @z
 
-@x [7.137] l.3052
+@x [7.137] l.3050
 $2^{15}$과 $2^{16}$으로 바뀐다.
 
 @<$p=\lfloor qf/2^{16}+{1\over2}\rfloor-q$를...@>=
@@ -766,7 +768,7 @@ if q >= 0 && f >= 0 {
 			}
 @z
 
-@x [9.179] l.4175
+@x [9.179] l.4173
 |x.hh.lh|, |x.hh|&.|rh|&(하프워드 필드 둘)\cr
 |x.hh.b0|, |x.hh.b1|, |x.hh|&.|rh|&(쿼터워드 필드 둘, 하프워드 필드 하나)\cr
 |x.qqqq.b0|, |x.qqqq.b1|, |x.qqqq|&.|b2|, |x.qqqq.b3|\hskip-100pt
@@ -783,7 +785,7 @@ if q >= 0 && f >= 0 {
 따로 두어 표기를 짧고 알기 쉽게 만들 것이다. 이를테면 |mem[p].hh().rh| 대신 |link(p)|라고 쓴다.
 @z
 
-@x [9.179] l.4190
+@x [9.179] l.4188
 끔찍하게 낭비된다. 그런데 \GO/에는 여러 변형을 한 공간에 겹쳐 놓는 가변 레코드가 없으므로,
 여기서는 |memoryWord|를 모든 변형을 따로 담는 구조체로 정의한다(\secref{memory-word}). 그래서 워드
 하나가 차지하는 메모리는 몇 배로 늘어나지만, 요즘 컴퓨터에서는 견딜 만하다.
@@ -793,7 +795,7 @@ if q >= 0 && f >= 0 {
 워드 하나는 정수 둘 크기인 8바이트가 된다.
 @z
 
-@x [9.183] l.4269
+@x [9.183] l.4267
 정수 자료와 |scaled| 자료는 같은 필드 |sc|에 들어간다. \GO/에는 가변 레코드(C의 공용체)가
 없으므로 |memoryWord|는 모든 변형을 따로 담는 구조체이고, 하프워드 필드 |lh|와 쿼터워드
 필드 |b0|, |b1|도 따로 있다. 그래도 \MF는 한 워드에 어떤 변형으로 쓴 값을 다른 변형으로 읽는
@@ -820,7 +822,7 @@ if q >= 0 && f >= 0 {
 별칭이다(\secref{ascii-code}).
 @z
 
-@x [9.183] l.4284
+@x [9.183] l.4282
 	@!lh halfword // 이 필드와 다음 두 필드는 겹쳐 놓아도 된다
 	@!b0 quarterword
 	@!b1 quarterword
@@ -844,7 +846,7 @@ type @!memoryWord struct {
 	@!sc int32 // 정수나 |scaled| 값, |hh().lh|와 같은 자리
 @z
 
-@x [9.183] l.4304
+@x [9.183] l.4302
 	atEOF bool       // 파일의 끝에 이르렀는가?
 }
 @y
@@ -876,7 +878,7 @@ func (q *fourQuarters) setB2(v quarterword) { q[2] = uint8(v) }
 func (q *fourQuarters) setB3(v quarterword) { q[3] = uint8(v) }
 @z
 
-@x [9.184] l.4322
+@x [9.184] l.4320
 	printInt(w.hh.lh)
 	printChar('=')
 	printInt(w.hh.b0)
@@ -910,7 +912,7 @@ func (q *fourQuarters) setB3(v quarterword) { q[3] = uint8(v) }
 	printInt(w.qqqq().b3())
 @z
 
-@x [10.186] l.4397
+@x [10.186] l.4395
 배열 |mem|에서 실제로 쓰는 인덱스는 |memMin .. memMax|다. \GO/의 배열은 인덱스가 0부터
 시작하는데, 여기서는 |memMin=0|이므로 인덱스를 그대로 쓸 수 있다.
 
@@ -939,13 +941,13 @@ const _ uint = memMask - memMax // |memMax>memMask|이면 컴파일되지 않는
 var @!mem [memMask + 1]memoryWord // 큰 동적 저장 영역
 @z
 
-@x [10.188] l.4420
+@x [10.188] l.4418
 함수 |link(p)|와 |info(p)|는 |mem[p].hh.rh|와 |mem[p].hh.lh|를 읽는다. 이 필드들을 바꿀 때는
 @y
 함수 |link(p)|와 |info(p)|는 |mem[p].hh().rh|와 |mem[p].hh().lh|를 읽는다. 이 필드들을 바꿀 때는
 @z
 
-@x [10.188] l.4425
+@x [10.188] l.4423
 func link(p pointer) halfword       { return mem[p].hh.rh } // 메모리 워드의 |link| 필드
 func setLink(p pointer, v halfword) { mem[p].hh.rh = v }
 func info(p pointer) halfword       { return mem[p].hh.lh } // 메모리 워드의 |info| 필드
@@ -957,7 +959,7 @@ func info(p pointer) halfword       { return mem[p&memMask].hh().lh } // 메모�
 func setInfo(p pointer, v halfword) { mem[p&memMask].hh().lh = v }
 @z
 
-@x [14.271] l.6434
+@x [14.271] l.6432
 func typ(p pointer) quarterword            { return mem[p].hh.b0 } // 이것이 어떤 종류의 값인지 알려 준다
 func setType(p pointer, v quarterword)     { mem[p].hh.b0 = v }
 func nameType(p pointer) quarterword       { return mem[p].hh.b1 } // 이 값의 이름에 대한 단서
@@ -969,7 +971,7 @@ func nameType(p pointer) quarterword       { return mem[p&memMask].hh().b1() } /
 func setNameType(p pointer, v quarterword) { mem[p&memMask].hh().setB1(v) }
 @z
 
-@x [14.271] l.6442
+@x [14.271] l.6440
 func value(p pointer) int32            { return mem[valueLoc(p)].sc } // 큰 토큰 노드에 저장된 값
 func setValue(p pointer, v int32)      { mem[valueLoc(p)].sc = v }
 @y
@@ -977,7 +979,7 @@ func value(p pointer) int32            { return mem[valueLoc(p)&memMask].sc } //
 func setValue(p pointer, v int32)      { mem[valueLoc(p)&memMask].sc = v }
 @z
 
-@x [15.289] l.6943
+@x [15.289] l.6941
 func subscript(p pointer) scaled         { return mem[subscriptLoc(p)].sc } // 이 변수의 첨자
 func setSubscript(p pointer, v scaled)   { mem[subscriptLoc(p)].sc = v }
 @y
@@ -985,7 +987,7 @@ func subscript(p pointer) scaled         { return mem[subscriptLoc(p)&memMask].s
 func setSubscript(p pointer, v scaled)   { mem[subscriptLoc(p)&memMask].sc = v }
 @z
 
-@x [16.315] l.7631
+@x [16.315] l.7629
 func savedEquiv(p pointer) twoHalves        { return mem[p+1].hh } // |eqtb| 항목이 저장되는 곳
 func setSavedEquiv(p pointer, v twoHalves)  { mem[p+1].hh = v }
 @y
@@ -993,7 +995,7 @@ func savedEquiv(p pointer) twoHalves        { return *mem[(p+1)&memMask].hh() } 
 func setSavedEquiv(p pointer, v twoHalves)  { *mem[(p+1)&memMask].hh() = v }
 @z
 
-@x [17.323] l.7785
+@x [17.323] l.7783
 func leftType(p pointer) quarterword         { return mem[p].hh.b0 } // 이 매듭으로 들어오는 경로의 성질
 func setLeftType(p pointer, v quarterword)   { mem[p].hh.b0 = v }
 func rightType(p pointer) quarterword        { return mem[p].hh.b1 } // 이 매듭을 떠나는 경로의 성질
@@ -1005,7 +1007,7 @@ func rightType(p pointer) quarterword        { return mem[p&memMask].hh().b1() }
 func setRightType(p pointer, v quarterword)  { mem[p&memMask].hh().setB1(v) }
 @z
 
-@x [17.323] l.7792
+@x [17.323] l.7790
 func xCoord(p pointer) scaled       { return mem[p+1].sc } // 이 매듭의 |x| 좌표
 func setXCoord(p pointer, v scaled) { mem[p+1].sc = v }
 func yCoord(p pointer) scaled       { return mem[p+2].sc } // 이 매듭의 |y| 좌표
@@ -1033,7 +1035,7 @@ func rightY(p pointer) scaled       { return mem[(p+6)&memMask].sc } // 다음 �
 func setRightY(p pointer, v scaled) { mem[(p+6)&memMask].sc = v }
 @z
 
-@x [20.398] l.9676
+@x [20.398] l.9674
 func lastWindowTime(p pointer) int32         { return mem[p+4].sc } // 창을 이만큼 갱신한 다음에
 func setLastWindowTime(p pointer, v int32)   { mem[p+4].sc = v }
 @y
@@ -1041,7 +1043,7 @@ func lastWindowTime(p pointer) int32         { return mem[(p+4)&memMask].sc } //
 func setLastWindowTime(p pointer, v int32)   { mem[(p+4)&memMask].sc = v }
 @z
 
-@x [23.559] l.13720
+@x [23.559] l.13718
 func maxOffset(p pointer) scaled       { return mem[p+9].sc }
 func setMaxOffset(p pointer, v scaled) { mem[p+9].sc = v }
 @y
@@ -1049,7 +1051,7 @@ func maxOffset(p pointer) scaled       { return mem[(p+9)&memMask].sc }
 func setMaxOffset(p pointer, v scaled) { mem[(p+9)&memMask].sc = v }
 @z
 
-@x [36.844] l.20116
+@x [36.844] l.20114
 func ifLineField(p pointer) int32       { return mem[p+1].sc }
 func setIfLineField(p pointer, v int32) { mem[p+1].sc = v }
 @y
@@ -1057,7 +1059,7 @@ func ifLineField(p pointer) int32       { return mem[(p+1)&memMask].sc }
 func setIfLineField(p pointer, v int32) { mem[(p+1)&memMask].sc = v }
 @z
 
-@x [37.859] l.20399
+@x [37.859] l.20397
 func stepSize(p pointer) scaled          { return mem[p+2].sc } // 등차수열의 공차
 func setStepSize(p pointer, v scaled)    { mem[p+2].sc = v }
 func finalValue(p pointer) scaled        { return mem[p+3].sc } // 등차수열의 마지막 값
@@ -1069,7 +1071,7 @@ func finalValue(p pointer) scaled        { return mem[(p+3)&memMask].sc } // 등
 func setFinalValue(p pointer, v scaled)  { mem[(p+3)&memMask].sc = v }
 @z
 
-@x [45.1221] l.28160
+@x [45.1221] l.28158
 func skipByte(k int32) quarterword        { return ligKern[k].b0 }
 func setSkipByte(k int32, v quarterword)  { ligKern[k].b0 = v }
 func nextChar(k int32) quarterword        { return ligKern[k].b1 }
@@ -1089,7 +1091,7 @@ func remByte(k int32) quarterword         { return ligKern[k].b3() }
 func setRemByte(k int32, v quarterword)   { ligKern[k].setB3(v) }
 @z
 
-@x [45.1222] l.28180
+@x [45.1222] l.28178
 func setExtTop(k int32, v quarterword) { exten[k].b0 = v } // 조립법의 \ID{top} 조각
 func setExtMid(k int32, v quarterword) { exten[k].b1 = v } // 조립법의 \ID{mid} 조각
 func setExtBot(k int32, v quarterword) { exten[k].b2 = v } // 조립법의 \ID{bot} 조각
@@ -1101,7 +1103,7 @@ func setExtBot(k int32, v quarterword) { exten[k].setB2(v) } // 조립법의 \ID
 func setExtRep(k int32, v quarterword) { exten[k].setB3(v) } // 조립법의 \ID{rep} 조각
 @z
 
-@x [45.1268] l.29214
+@x [45.1268] l.29212
 	tfmOut(qo(x.b0))
 	tfmOut(qo(x.b1))
 	tfmOut(qo(x.b2))
@@ -1113,7 +1115,7 @@ func setExtRep(k int32, v quarterword) { exten[k].setB3(v) } // 조립법의 \ID
 	tfmOut(qo(x.b3()))
 @z
 
-@x [47.1287] l.29717
+@x [47.1287] l.29715
 @ 버퍼와 그 포인터들이다.
 
 @<전역 변수@>=
@@ -1127,14 +1129,14 @@ var @!gfBuf [gfBufSize + 1]eightBits // \.{GF} 출력을 위한 버퍼
 var @!gfBuf [gfBufSize + 1]byte // \.{GF} 출력을 위한 버퍼
 @z
 
-@x [47.1289] l.29735
+@x [47.1289] l.29733
 둘 다 4의 배수라고 가정해도 안전하다. 워드 단위로 쓰는 시스템이라면 이 사실을 쓸모 있게 이용할 수 있을 것이다.
 @y
 둘 다 4의 배수라고 가정해도 안전하다. 워드 단위로 쓰는 시스템이라면 이 사실을 쓸모 있게 이용할 수 있을 것이다.
 여기서는 구간 |gfBuf[a:b+1]|을 슬라이스로 넘겨 한 번에 쓴다. 예전에는 바이트마다 |bPut|을 불렀다.
 @z
 
-@x [47.1289] l.29740
+@x [47.1289] l.29738
 	var k gfIndex
 	for k = a; k <= b; k++ {
 		bPut(&gfFile, gfBuf[k])
@@ -1143,13 +1145,13 @@ var @!gfBuf [gfBufSize + 1]byte // \.{GF} 출력을 위한 버퍼
 	gfFile.w.Write(gfBuf[a : b+1])
 @z
 
-@x [47.1290] l.29751
+@x [47.1290] l.29749
 	gfBuf[gfPtr] = x
 @y
 	gfBuf[gfPtr] = byte(x)
 @z
 
-@x [48.1327] l.30399
+@x [48.1327] l.30397
 		w.b0 = qi(so(strPool[k]))
 		w.b1 = qi(so(strPool[k+1]))
 		w.b2 = qi(so(strPool[k+2]))
@@ -1161,7 +1163,7 @@ var @!gfBuf [gfBufSize + 1]byte // \.{GF} 출력을 위한 버퍼
 		w.setB3(qi(so(strPool[k+3])))
 @z
 
-@x [48.1328] l.30429
+@x [48.1328] l.30427
 		strPool[k] = si(qo(w.b0))
 		strPool[k+1] = si(qo(w.b1))
 		strPool[k+2] = si(qo(w.b2))
@@ -1173,7 +1175,7 @@ var @!gfBuf [gfBufSize + 1]byte // \.{GF} 출력을 위한 버퍼
 		strPool[k+3] = si(qo(w.b3()))
 @z
 
-@x [48.1330] l.30457
+@x [48.1330] l.30455
 func dumpHh(h twoHalves)       { baseFile.buf = memoryWord{hh: h}; wPut(&baseFile) }
 func dumpQqqq(q fourQuarters)  { baseFile.buf = memoryWord{qqqq: q}; wPut(&baseFile) }
 
@@ -1191,7 +1193,7 @@ func dumpQqqq(q fourQuarters)  { baseFile.buf = memoryWord{}; *baseFile.buf.qqqq
 있다. 워드를 하나하나 아홉 필드로 풀어 36바이트씩 쓰던 예전 형식보다 기반 파일이 4분의 1 남짓으로 줄었다.
 @z
 
-@x [48.1331] l.30472
+@x [48.1331] l.30470
 	var b [36]byte
 	var v = [9]uint32{uint32(f.buf.sc),
 		uint32(f.buf.hh.rh), uint32(f.buf.hh.lh), uint32(f.buf.hh.b0), uint32(f.buf.hh.b1),
@@ -1204,7 +1206,7 @@ func dumpQqqq(q fourQuarters)  { baseFile.buf = memoryWord{}; *baseFile.buf.qqqq
 	f.w.Write((*[8]byte)(unsafe.Pointer(&f.buf))[:])
 @z
 
-@x [48.1331] l.30483
+@x [48.1331] l.30481
 	var b [36]byte
 	var v [9]uint32
 	if _, err := io.ReadFull(f.r, b[:]); err != nil {
@@ -1223,7 +1225,7 @@ func dumpQqqq(q fourQuarters)  { baseFile.buf = memoryWord{}; *baseFile.buf.qqqq
 	}
 @z
 
-@x [48.1332] l.30504
+@x [48.1332] l.30502
 func undumpHh() twoHalves      { wGet(&baseFile); return baseFile.buf.hh }
 func undumpQqqq() fourQuarters { wGet(&baseFile); return baseFile.buf.qqqq }
 @y
@@ -1231,7 +1233,7 @@ func undumpHh() twoHalves      { wGet(&baseFile); return *baseFile.buf.hh() }
 func undumpQqqq() fourQuarters { wGet(&baseFile); return *baseFile.buf.qqqq() }
 @z
 
-@x [49.1348] l.30916
+@x [49.1348] l.30914
 var @!readyAlready int32 // 경제를 위해 순수를 희생한다
 
 @y
@@ -1256,21 +1258,21 @@ if name := os.Getenv("MFCPUPROFILE"); name != "" {
 
 @z
 
-@x [49.1349] l.30930
+@x [49.1349] l.30928
 func main() { // |startHere|
 @y
 func main() { // |startHere|
 	@<CPU 프로파일을 원하면 뜨기 시작하라@>
 @z
 
-@x [49.1349] l.30933
+@x [49.1349] l.30931
 	@<끼어들기 신호를 받으면...@>
 @y
 	@<끼어들기 신호를 받으면...@>
 	@<파일 색인을 만들 고루틴을 띄우라@>
 @z
 
-@x [51.1364] l.31304
+@x [51.1364] l.31302
 \smallskip\item{$\bullet$} 파일 입출력은 |os|와 |bufio| 패키지로 한다(3부). 워드 파일은 32비트 정수 아홉 개를 리틀
 엔디언으로 쓴다(48부).
 

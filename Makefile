@@ -82,12 +82,12 @@ endef
 # 가져온 상수는 타자체로 찍는다.
 # mf.go가 없으면 아무 말 없이 그 일을 건너뛰므로, 문서를 짜는 규칙은 모두 mf.go를 먼저
 # 만든다. 새로 뽑았다고 문서까지 다시 짤 까닭은 없으니 순서만 정하는 선행 조건(|)으로 둔다.
-mf.pdf: mf.gw metalion.pdf | mf.go
+mf.pdf: mf.gw | mf.go
 	$(call weave,mf)
 
 pdf: mf.pdf
 
-mf-native.pdf: mf.gw go-native.ch metalion.pdf | $(NATIVE)/mf.go
+mf-native.pdf: mf.gw go-native.ch | $(NATIVE)/mf.go
 	$(call weave,mf-native,$(NATIVE)/mf.gw $(NATIVE)/go-native.ch)
 
 native-pdf: mf-native.pdf
@@ -196,7 +196,7 @@ define twill
 	@echo "$(1).pdf: 조판 경고 $$(grep -ac 'Overfull\|Underfull\|Error\|Missing\|Undefined' $(1).log)"
 endef
 
-mf-twill.pdf: mf.gw mf.bux metalion.pdf | mf.go
+mf-twill.pdf: mf.gw mf.bux | mf.go
 	$(call twill,mf-twill,mf.gw)
 
 twill: mf-twill.pdf
@@ -207,7 +207,7 @@ $(NATIVE)/mf.bux: go-native.bux
 	@mkdir -p $(NATIVE)
 	cp go-native.bux $@
 
-mf-native-twill.pdf: mf.gw go-native.ch $(NATIVE)/mf.bux metalion.pdf | $(NATIVE)/mf.go
+mf-native-twill.pdf: mf.gw go-native.ch $(NATIVE)/mf.bux | $(NATIVE)/mf.go
 	$(call twill,mf-native-twill,$(NATIVE)/mf.gw $(NATIVE)/go-native.ch)
 
 native-twill: mf-native-twill.pdf
