@@ -3,14 +3,24 @@
 #
 #   tests/trap.sh            요약만 찍는다
 #   tests/trap.sh -v         원본 결과와의 차이를 모두 찍는다
+#   tests/trap.sh -n         go-native 판(mf.gw에 go-native.ch를 입힌 것)으로 돌린다
 #
 # 필요한 것: go, gtangle, tftopl, gftype, curl, perl
 # 테스트 파일(trap.mf 따위)은 처음 한 번 CTAN에서 tests/trap/ 아래로 받아 둔다.
 set -e
 
 TOP=$(cd "$(dirname "$0")/.." && pwd)
+verbose=0; native=0
+for a in "$@"; do
+  case $a in
+    -v) verbose=1 ;;
+    -n) native=1 ;;
+    *) echo "모르는 인자: $a" >&2; exit 2 ;;
+  esac
+done
 DIST=$TOP/tests/trap                 # 커누스가 배포한 원본 파일들
 WORK=$TOP/build/trap                 # 테스트를 돌리는 곳
+[ $native = 1 ] && WORK=$TOP/build/native/trap
 CTAN=https://mirrors.ctan.org/systems/knuth/dist/mf
 FILES="trap.mf trap.pl trapin.log trapin.fot trap.log trap.fot trap.typ trap.72270gf trapman.tex"
 
@@ -27,7 +37,12 @@ cp "$DIST/trap.mf" .
 #    화면 루틴이 화면 대신 기록 파일에 쓰도록 initScreen이 true를 돌려주게 한다.
 #    키워 둔 bufSize, fileNameSize, 하프워드는 mf.web의 처음 값으로 되돌린다.
 cp "$TOP/mf.gw" "$TOP/go.mod" .
-gtangle mf.gw >/dev/null 2>&1
+if [ $native = 1 ]; then
+  cp "$TOP/go-native.ch" .
+  gtangle mf.gw go-native.ch >/dev/null 2>&1
+else
+  gtangle mf.gw >/dev/null 2>&1
+fi
 perl -0pi -e '
   s/(\n\tmemMax\s*=\s*)1000000/${1}3000/       or die "memMax";
   s/(\n\tmemTop\s*=\s*)1000000/${1}3000/       or die "memTop";
@@ -68,7 +83,7 @@ for f in trapin.log trapin.fot trap.log trap.fot trap.typ trap.pl; do
   m="$DIST/$f"; [ "$f" = trap.typ ] && m=master.typ
   n=$(diff "$m" "$f" | grep -c '^[<>]' || true)
   printf '  %-11s 다른 줄 %s\n' "$f" "$n"
-  if [ "$1" = "-v" ] && [ "$n" != 0 ]; then
+  if [ $verbose = 1 ] && [ "$n" != 0 ]; then
     diff "$m" "$f" | sed 's/^/      /' || true
   fi
 done
